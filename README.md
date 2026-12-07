@@ -1,0 +1,53 @@
+# Huawei CPE Unlock Router
+
+Discussion only about Huawei CPE unlock routers — and how to get a working SIM lock (simlock) code for one.
+
+This repo is for discussion, not for free code generators, firmware dumps, or IMEI changing.
+
+## What this repo is for
+
+- Which Huawei CPE router you have, and whether it can be unlocked by code
+- V4 vs V5 codes: 8-digit vs 16-digit, and how to tell which one your router asks for
+- What to check before you order a code: exact model, IMEI, carrier, and remaining unlock attempts
+- Sharing experiences: what worked, what didn't, and how long delivery took
+
+## What this repo is NOT for
+
+- Free V5 calculators or "free code" downloads — most use an old salt and fail on current firmware, and many bundle malware
+- Posting your IMEI, serial number, or other device identifiers in public — never post those here
+- IMEI changing, firmware flashing to bypass locks, or any other modification — that is out of scope here
+- Stolen / blocked devices — a simlock code cannot unblock a device reported lost or stolen
+
+## How unlocking by code works
+
+1. Insert a SIM from a different carrier. The router will ask for a SIM lock / unlock code.
+2. Find the exact model (on the label on the base/back, e.g. H122-373, B535-932) and the 15-digit IMEI (on the label, or in the admin page at `192.168.8.1` under Device Information).
+3. Check how many unlock attempts you have left. Most Huawei modems lock after 3–10 wrong attempts, and a hard-locked device may need a paid firmware recovery. Do not guess codes.
+4. Get a code made for that one IMEI. A code is per-device — it will not work on a second router, even of the same model.
+5. Enter the code once, with the foreign SIM in. A successful V5 unlock is permanent and survives firmware updates and factory resets.
+
+## How to get a simlock code
+
+Send, privately — never in a public issue or discussion:
+
+- Router model (exact, e.g. H122-373, B535-932, B628-350)
+- 15-digit IMEI
+- Carrier it is locked to, if you know it
+- What the router asks for: an 8-digit code or a 16-digit code
+
+Contact: **serversupdep@gmail.com**
+
+You will get a reply with availability, price, and delivery time before any payment. Codes are normally delivered in 1–48 hours, depending on the model. If no code can be sourced for your IMEI, you get a refund.
+
+## Discussion topics
+
+Start in the `topics/` folder, or open a GitHub Discussion / Issue with the topic number in the title:
+
+1. [V5 codes — why free calculators fail](topics/01-v5-codes.md)
+2. [5G CPE Pro / Pro 2 — H112, H122, H155, H312, N5368X](topics/02-5g-cpe-pro.md)
+3. [B535-932 and other 4G CPE routers](topics/03-b535-932.md)
+4. [Carrier rebrands — B628-350, B2328, B2338, B2368, B900](topics/04-carrier-rebrands.md)
+5. [SoftBank & Y!mobile Japan — V4 vs V5](topics/05-softbank-ymobile.md)
+6. [Trust and safe unlocking — attempts, scams, and refunds](topics/06-trust-and-safe-unlocking.md)
+
+When you post, include: exact model, carrier, what the router asks for (8 or 16 digits), and how many attempts are left. Do not include your IMEI.
