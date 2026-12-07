@@ -36,8 +36,15 @@ Send, privately — never in a public issue or discussion:
 - What the router asks for: an 8-digit code or a 16-digit code
 
 Contact: **serversupdep@gmail.com**
+Telegram: **@RemotePro**
 
 You will get a reply with availability, price, and delivery time before any payment. Codes are normally delivered in 1–48 hours, depending on the model. If no code can be sourced for your IMEI, you get a refund.
+
+## 5G router unlock — supported models
+
+**Service status:** Stable, working 100%
+
+Each supported 5G model has its own discussion topic in [topics/models/](topics/models/README.md) — Huawei H112-370 / H112-372 / H112-380, H122-372 / H122-373 / H122-379, Brovi H138-380, H151-370, H155-380 / H155-381 / H155-382 / H155-383, H158-381, H312-371, H312m-371, H352-381 / H352-382, H353-381, H362, N5368X, and H165-383.
 
 ## Discussion topics
 
