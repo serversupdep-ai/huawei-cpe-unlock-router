@@ -1,0 +1,46 @@
+name: Simlock code question
+description: Ask if your Huawei/Brovi CPE router can be unlocked by code. Do NOT post your IMEI here.
+title: "[Unlock question] Model: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never post your IMEI, serial number, or unlock code in this issue.**
+        To order, send model + IMEI privately: Telegram **@RemotePro** or **serversupdep@gmail.com**.
+        Price and delivery are confirmed before payment. Refund if no code can be sourced.
+  - type: input
+    id: model
+    attributes:
+      label: Exact model (from the label, e.g. H155-381, H122-373, B535-932)
+      placeholder: H155-381
+    validations:
+      required: true
+  - type: input
+    id: carrier
+    attributes:
+      label: Carrier it is locked to (if known, e.g. Zain, STC, Vodafone, Three, Globe, WE, du)
+      placeholder: Zain
+  - type: dropdown
+    id: prompt
+    attributes:
+      label: What does the router ask for with a foreign SIM?
+      options:
+        - 16-digit code (V5)
+        - 8-digit code (V4)
+        - No code prompt
+        - Not checked yet
+    validations:
+      required: true
+  - type: input
+    id: attempts
+    attributes:
+      label: Unlock attempts remaining (if shown)
+      placeholder: "10"
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: Describe the problem. No IMEI, no serial number.
+    validations:
+      required: true
