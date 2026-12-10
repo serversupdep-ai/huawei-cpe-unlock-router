@@ -63,6 +63,7 @@ Start in the `topics/` folder, or open a GitHub Discussion / Issue with the topi
 7. [Forum news — December 2026](topics/07-forum-news-december-2026.md) — B535-932 code-vs-openline confusion, H155-381/H122-373 demand, price and trust debate, free V5 calculators, second-hand locked units, and newer variants (H153-381, H155-385)
 8. [Simlock code FAQ](topics/08-faq-simlock-code.md) — price, delivery, refund, attempts, V4 vs V5, carrier refusals
 9. [How to check if your router is network locked](topics/09-how-to-check-if-locked.md) — the 2-minute foreign-SIM check
+10. [Daily forum updates](topics/10-daily-forum-updates.md) — updated every day with what forums/groups are discussing
 
 ## Searches this repo answers
 
