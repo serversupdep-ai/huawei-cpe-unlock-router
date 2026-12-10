@@ -56,5 +56,6 @@ Start in the `topics/` folder, or open a GitHub Discussion / Issue with the topi
 4. [Carrier rebrands — B628-350, B2328, B2338, B2368, B900](topics/04-carrier-rebrands.md)
 5. [SoftBank & Y!mobile Japan — V4 vs V5](topics/05-softbank-ymobile.md)
 6. [Trust and safe unlocking — attempts, scams, and refunds](topics/06-trust-and-safe-unlocking.md)
+7. [Forum news — December 2026](topics/07-forum-news-december-2026.md) — B535-932 code-vs-openline confusion, H155-381/H122-373 demand, price and trust debate, free V5 calculators, second-hand locked units, and newer variants (H153-381, H155-385)
 
 When you post, include: exact model, carrier, what the router asks for (8 or 16 digits), and how many attempts are left. Do not include your IMEI.
