@@ -67,6 +67,7 @@ Start in the `topics/` folder, or open a GitHub Discussion / Issue with the topi
 11. [Resellers & shops](topics/11-resellers.md) — wholesale code supply for locked stock
 12. [Customer proof](topics/12-customer-proof.md) — real unlock reports, with permission
 13. [Unlock by carrier](topics/carriers/README.md) — Zain, STC, Vodafone, Three UK, Globe, WE, du, Mobily
+14. [App/carrier says "unlocked" but router asks for a code](topics/13-app-says-unlocked-but-asks-code.md) — H122-373 pattern, PIN/PUK vs 16-digit network code, attempts
 
 ## Searches this repo answers
 
