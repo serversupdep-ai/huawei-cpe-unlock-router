@@ -2,9 +2,9 @@
 
 Discussion only about Huawei CPE unlock routers — and how to get a working SIM lock (simlock) code for one.
 
-**Locked router? Start here:** [How to check if your router is network locked](topics/09-how-to-check-if-locked.md) · [Unlock code FAQ](topics/08-faq-simlock-code.md) · [Supported 5G models](topics/models/README.md)
+**Locked router? Start here:** [**Sales page — order an unlock code**](SALES.md) · [How to check if your router is network locked](topics/09-how-to-check-if-locked.md) · [Unlock code FAQ](topics/08-faq-simlock-code.md) · [Supported 5G models](topics/models/README.md) · [Unlock by carrier](topics/carriers/README.md)
 
-**Order a code privately:** Telegram **@RemotePro** or **serversupdep@gmail.com** — send exact model + IMEI there, never in public. Price and delivery confirmed before payment; refund if no code can be sourced.
+**Order a code privately:** Telegram **@RemotePro** or **serversupdep@gmail.com** — send exact model + IMEI there, never in public. Price by DM only, confirmed before payment; refund if no code can be sourced.
 
 This repo is for discussion, not for free code generators, firmware dumps, or IMEI changing.
 
@@ -64,6 +64,9 @@ Start in the `topics/` folder, or open a GitHub Discussion / Issue with the topi
 8. [Simlock code FAQ](topics/08-faq-simlock-code.md) — price, delivery, refund, attempts, V4 vs V5, carrier refusals
 9. [How to check if your router is network locked](topics/09-how-to-check-if-locked.md) — the 2-minute foreign-SIM check
 10. [Daily forum updates](topics/10-daily-forum-updates.md) — updated every day with what forums/groups are discussing
+11. [Resellers & shops](topics/11-resellers.md) — wholesale code supply for locked stock
+12. [Customer proof](topics/12-customer-proof.md) — real unlock reports, with permission
+13. [Unlock by carrier](topics/carriers/README.md) — Zain, STC, Vodafone, Three UK, Globe, WE, du, Mobily
 
 ## Searches this repo answers
 
