@@ -68,6 +68,7 @@ Start in the `topics/` folder, or open a GitHub Discussion / Issue with the topi
 12. [Customer proof](topics/12-customer-proof.md) — real unlock reports, with permission
 13. [Unlock by carrier](topics/carriers/README.md) — Zain, STC, Vodafone, Three UK, Globe, WE, du, Mobily
 14. [App/carrier says "unlocked" but router asks for a code](topics/13-app-says-unlocked-but-asks-code.md) — H122-373 pattern, PIN/PUK vs 16-digit network code, attempts
+15. [Unlock code field greyed out — is it hard-locked?](topics/14-greyed-out-unlock-field.md) — greyed box vs exhausted attempts, checklist before paying for a code
 
 ## Searches this repo answers
 
