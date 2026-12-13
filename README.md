@@ -69,9 +69,10 @@ Start in the `topics/` folder, or open a GitHub Discussion / Issue with the topi
 13. [Unlock by carrier](topics/carriers/README.md) — Zain, STC, Vodafone, Three UK, Globe, WE, du, Mobily
 14. [App/carrier says "unlocked" but router asks for a code](topics/13-app-says-unlocked-but-asks-code.md) — H122-373 pattern, PIN/PUK vs 16-digit network code, attempts
 15. [Unlock code field greyed out — is it hard-locked?](topics/14-greyed-out-unlock-field.md) — greyed box vs exhausted attempts, checklist before paying for a code
+16. [ZLT S20 and firmware checks](topics/15-zlt-s20-and-firmware-checks.md) — ZLT S20 support, H155-381 firmware/system-info check, admin access vs simlock
 
 ## Searches this repo answers
 
-Huawei CPE unlock code · Brovi unlock code · H155-381 unlock · H122-373 unlock code · H112-372 network unlock · H158-381 V5 code · H312-371 unlock · N5368X unlock · B535-932 unlock code · Huawei 5G CPE Pro unlock · Zain / STC / Vodafone / Three / Globe / WE / du router unlock · Huawei V5 16-digit code · simlock code by IMEI
+Huawei CPE unlock code · Brovi unlock code · H155-381 unlock · H122-373 unlock code · H112-372 network unlock · H158-381 V5 code · H312-371 unlock · N5368X unlock · B535-932 unlock code · Huawei 5G CPE Pro unlock · Zain / STC / Vodafone / Three / Globe / WE / du router unlock · Huawei V5 16-digit code · simlock code by IMEI · ZLT S20 unlock
 
 When you post, include: exact model, carrier, what the router asks for (8 or 16 digits), and how many attempts are left. Do not include your IMEI.
