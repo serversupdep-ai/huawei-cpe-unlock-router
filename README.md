@@ -72,6 +72,7 @@ Start in the `topics/` folder, or open a GitHub Discussion / Issue with the topi
 14. [App/carrier says "unlocked" but router asks for a code](topics/13-app-says-unlocked-but-asks-code.md) — H122-373 pattern, PIN/PUK vs 16-digit network code, attempts
 15. [Unlock code field greyed out — is it hard-locked?](topics/14-greyed-out-unlock-field.md) — greyed box vs exhausted attempts, checklist before paying for a code
 16. [ZLT S20 and firmware checks](topics/15-zlt-s20-and-firmware-checks.md) — ZLT S20 support, H155-381 firmware/system-info check, admin access vs simlock
+17. [Carrier sent two codes — first one invalid](topics/16-carrier-sent-two-codes.md) — H122-373 two-code pattern, attempts safety, second-hand carrier refusals
 
 ## Searches this repo answers
 
