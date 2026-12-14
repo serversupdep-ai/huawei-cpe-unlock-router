@@ -2,6 +2,8 @@
 
 Discussion only about Huawei CPE unlock routers — and how to get a working SIM lock (simlock) code for one.
 
+**🛒 Order online (check model, pay USDT, submit order): [https://serversupdep-ai.github.io/huawei-cpe-unlock-router/](https://serversupdep-ai.github.io/huawei-cpe-unlock-router/)**
+
 **Locked router? Start here:** [**Sales page — order an unlock code**](SALES.md) · [How to check if your router is network locked](topics/09-how-to-check-if-locked.md) · [Unlock code FAQ](topics/08-faq-simlock-code.md) · [Supported 5G models](topics/models/README.md) · [Unlock by carrier](topics/carriers/README.md)
 
 **Order a code privately:** Telegram **@RemotePro** or **serversupdep@gmail.com** — send exact model + IMEI there, never in public. Price by DM only, confirmed before payment; refund if no code can be sourced.

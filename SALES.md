@@ -4,6 +4,10 @@
 
 Locked Huawei or Brovi CPE router? Get a per-IMEI simlock / network unlock code and use any SIM.
 
+## 🛒 Order online
+
+**[https://serversupdep-ai.github.io/huawei-cpe-unlock-router/](https://serversupdep-ai.github.io/huawei-cpe-unlock-router/)** — check your model, fill the order form, pay USDT (BEP20/ERC20/TRC20), submit TXID. Price confirmed before payment, refund if no code.
+
 ## 📲 Order by DM
 
 - **Telegram: @RemotePro**
