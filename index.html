@@ -50,8 +50,16 @@ label{font-weight:750;display:block;margin:14px 0 6px}details{background:#123324
 </div></section>
 
 <section class="card"><h2>Pay with USDT</h2>
-<p>1. Submit order below. 2. We confirm model, price & delivery. 3. Pay USDT to the address we confirm in chat — <b>never pay before confirmation</b>. 4. Paste your TXID in the order form / send it on Telegram. 5. Code delivered privately, typically 1–48h, refund if no code.</p>
-<p class="warn">USDT address + network are confirmed privately per order to prevent fake-address scams. Always verify on Telegram @RemotePro before sending.</p></section>
+<p>Submit order, we confirm model/price/delivery, then pay USDT on <b>one</b> network below and paste TXID in the order form. <b>Never pay before confirmation. Send only on the exact network you select — wrong network = lost funds.</b></p>
+<div class="pay">
+<div onclick="setUsdt(this,'BEP20','0xB96236B2494f43Efd6F60eD7854f2E70A8326dF7')" class="selected"><b>USDT BEP20</b><p class="small">BNB Smart Chain</p></div>
+<div onclick="setUsdt(this,'ERC20','0xB96236B2494f43Efd6F60eD7854f2E70A8326dF7')"><b>USDT ERC20</b><p class="small">Ethereum</p></div>
+<div onclick="setUsdt(this,'TRC20','TC6hiHztxtmmDxe8JdVwGdw4pwsHQAfzHw')"><b>USDT TRC20</b><p class="small">Tron</p></div>
+</div>
+<p><b id="usdtNet">Network: BEP20</b></p>
+<input id="usdtAddr" readonly value="0xB96236B2494f43Efd6F60eD7854f2E70A8326dF7">
+<button class="btn" onclick="copyUsdt()">Copy address</button>
+<p class="small">Verify address on Telegram @RemotePro before sending. Code delivered privately typically 1–48h after payment confirmation, refund if no code.</p></section>
 
 <section class="card" id="order"><h2>Checkout details</h2>
 <label>Device model</label><input id="oModel" placeholder="H155-383">
@@ -109,5 +117,7 @@ async function submitOrder(){buildOrder();const id='ORD-'+Date.now().toString(36
  const r=document.getElementById('submitResult');
  if(ORDER_WEBHOOK){try{await fetch(ORDER_WEBHOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});r.innerHTML='<span class="ok">✅ Order '+id+' submitted.</span> Keep your Order ID. We confirm price before payment.';return}catch(e){}}
  r.innerHTML='<span class="warn">Order '+id+' ready.</span> Tap Checkout on Telegram/email to send it — sheet submission activates once connected.';msg.value='Order ID: '+id+'\n'+msg.value+(oImei.value?'\nIMEI: '+oImei.value:'')+(oTxid.value?'\nTXID: '+oTxid.value:'')}
+function setUsdt(el,net,addr){document.querySelectorAll('.pay div').forEach(e=>e.classList.remove('selected'));el.classList.add('selected');usdtNet.textContent='Network: '+net;usdtAddr.value=addr;pay='USDT '+net}
+function copyUsdt(){navigator.clipboard&&navigator.clipboard.writeText(usdtAddr.value);const t=document.getElementById('toast');t.textContent='USDT address copied ✅';t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
 function copyOrder(){if(!msg.value)buildOrder();navigator.clipboard&&navigator.clipboard.writeText(msg.value);const t=document.getElementById('toast');t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
 </script></body></html>
