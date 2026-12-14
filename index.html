@@ -2,9 +2,9 @@
 <title>Network Unlock — Huawei & Brovi 5G CPE Unlock Code Store</title>
 <meta name="description" content="Order Huawei/Brovi 5G CPE simlock unlock codes: H155-383, H122-373, H112, H158-381, N5368X, ZLT S20. Check model, confirm price, pay, receive code. Refund if no code.">
 <meta property="og:title" content="Network Unlock — Use any SIM"><meta property="og:description" content="Check your router model, order unlock code, refund if no code.">
-<meta property="og:image" content="https://serversupdep-ai.github.io/huawei-cpe-unlock-router/social-preview.svg">
+<meta property="og:image" content="https://serversupdep-ai.github.io/huawei-cpe-unlock-router/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://serversupdep-ai.github.io/huawei-cpe-unlock-router/social-preview.svg">
+<meta name="twitter:image" content="https://serversupdep-ai.github.io/huawei-cpe-unlock-router/social-preview.png">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Arial,sans-serif;background:#06130d;color:#eef7f0;line-height:1.55}
 a{color:#ffc83c}.wrap{max-width:1040px;margin:auto;padding:20px 18px 120px}
@@ -45,12 +45,12 @@ label{font-weight:750;display:block;margin:14px 0 6px}details{background:#123324
 <div class="step"><b>3. Pay</b><p>Payment instructions sent privately. Never pay before confirmation.</p></div>
 <div class="step"><b>4. Receive</b><p>Code delivered by Telegram/email, typically 1–48h. Refund if no code.</p></div></div>
 <h3>Payment method</h3><div class="pay">
-<div onclick="setPay(this,'USDT / Crypto')" class="selected"><b>🪙 Crypto / USDT</b><p class="small">Lowest fees — pay almost exact listed amount.</p></div>
+<div onclick="setPay(this,'USDT / Crypto')" class="selected"><b>🪙 Crypto / USDT</b><p class="small">Lowest fees — exact amount confirmed privately before you pay.</p></div>
 <div onclick="setPay(this,'Ask in chat')"><b>💳 Other methods</b><p class="small">Ask in chat what's available in your country. Fees may apply.</p></div>
 </div></section>
 
 <section class="card"><h2>Pay with USDT</h2>
-<p>Submit order, we confirm model/price/delivery, then pay USDT on <b>one</b> network below and paste TXID in the order form. <b>Never pay before confirmation. Send only on the exact network you select — wrong network = lost funds.</b></p>
+<p><b>Step 1:</b> submit the order form below (no TXID yet) — we confirm model, exact price and delivery to your contact. <b>Step 2:</b> pay that exact amount on <b>one</b> network below, then come back, enter your Order ID + TXID and submit again. <b>Never pay before confirmation. Send only on the exact network you select — wrong network = lost funds.</b></p>
 <div class="pay">
 <div onclick="setUsdt(this,'BEP20','0xB96236B2494f43Efd6F60eD7854f2E70A8326dF7')" class="selected"><b>USDT BEP20</b><p class="small">BNB Smart Chain</p></div>
 <div onclick="setUsdt(this,'ERC20','0xB96236B2494f43Efd6F60eD7854f2E70A8326dF7')"><b>USDT ERC20</b><p class="small">Ethereum</p></div>
@@ -66,10 +66,11 @@ label{font-weight:750;display:block;margin:14px 0 6px}details{background:#123324
 <label>Locked carrier / network</label><input id="oCarrier" placeholder="Zain / STC / Globe / Three…">
 <label>Locked country</label><input id="oCountry" placeholder="Saudi Arabia / UK / Philippines…">
 <label>Attempts remaining (if shown)</label><input id="oAttempts" placeholder="10">
-<label>IMEI (15 digits, sent only with your order)</label><input id="oImei" inputmode="numeric" maxlength="17" placeholder="IMEI from label / admin page">
-<label>USDT transaction ID / TXID (after paying)</label><input id="oTxid" placeholder="Paste TXID after USDT payment">
+<label>IMEI (15 digits — only after we confirm price; leave blank on first submit)</label><input id="oImei" inputmode="numeric" maxlength="17" placeholder="Leave blank until price is confirmed">
+<label>Order ID (Step 2 only — from your first submit)</label><input id="oOrderId" placeholder="ORD-… (leave blank on first submit)">
+<label>USDT transaction ID / TXID (Step 2, after paying)</label><input id="oTxid" placeholder="Leave blank until you have paid">
 <label>Your contact for code delivery</label><input id="oContact" placeholder="Telegram username or email">
-<button class="btn" onclick="submitOrder()">Submit order</button><button class="btn btn2" onclick="buildOrder()">Create order message</button><p id="submitResult" class="small"></p>
+<button class="btn" onclick="submitOrder()">Submit order / payment confirmation</button><button class="btn btn2" onclick="buildOrder()">Create order message</button><p id="submitResult" class="small"></p>
 <textarea id="msg" rows="7" readonly placeholder="Your order summary appears here. No IMEI in this form — send IMEI privately after confirmation."></textarea>
 <button class="btn btn2" onclick="copyOrder()">Copy order</button>
 <a class="btn" href="https://t.me/RemotePro">Checkout on Telegram</a>
@@ -112,11 +113,15 @@ function setPay(el,v){pay=v;document.querySelectorAll('.pay div').forEach(e=>e.c
 function buildOrder(){const m=oModel.value||q.value,t='🔓 UNLOCK ORDER\nModel: '+m+'\nLocked carrier: '+(oCarrier.value||'unknown')+'\nLocked country: '+(oCountry.value||'unknown')+'\nAttempts remaining: '+(oAttempts.value||'unknown')+'\nPayment: '+pay+'\nDelivery contact: '+(oContact.value||'this chat')+'\nPlease confirm support, price and delivery before payment. I will send IMEI privately after confirmation.';
  msg.value=t;mailBtn.href='mailto:serversupdep@gmail.com?subject='+encodeURIComponent('Unlock order '+m)+'&body='+encodeURIComponent(t)}
 const ORDER_WEBHOOK='https://script.google.com/macros/s/AKfycbxRHnpcV9qM7WyYW_Kh_E5QQiu_YajLC1o-A4uUOJbUit6Xk30-RSXRKqdi7UQ2-Us4/exec';
-async function submitOrder(){buildOrder();const id='ORD-'+Date.now().toString(36).toUpperCase();
- const data={orderId:id,model:oModel.value||q.value,carrier:oCarrier.value,country:oCountry.value,attempts:oAttempts.value,imei:oImei.value,contact:oContact.value,payment:pay,txid:oTxid.value};
- const r=document.getElementById('submitResult');
- if(ORDER_WEBHOOK){try{await fetch(ORDER_WEBHOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});r.innerHTML='<span class="ok">✅ Order '+id+' submitted.</span> Keep your Order ID. We confirm price before payment.';return}catch(e){}}
- r.innerHTML='<span class="warn">Order '+id+' ready.</span> Tap Checkout on Telegram/email to send it — sheet submission activates once connected.';msg.value='Order ID: '+id+'\n'+msg.value+(oImei.value?'\nIMEI: '+oImei.value:'')+(oTxid.value?'\nTXID: '+oTxid.value:'')}
+async function submitOrder(){buildOrder();const r=document.getElementById('submitResult');
+ if(!(oModel.value||q.value).trim()||!oContact.value.trim()){r.innerHTML='<span class="warn">Add your exact model and a Telegram username or email first — that is where we confirm price and deliver the code.</span>';return}
+ const imei=oImei.value.replace(/\D/g,'');if(oImei.value.trim()&&imei.length!==15){r.innerHTML='<span class="warn">IMEI must be 15 digits, or leave it blank until price is confirmed.</span>';return}
+ const paid=!!oTxid.value.trim();const id=oOrderId.value.trim().toUpperCase()||('ORD-'+Date.now().toString(36).toUpperCase());
+ const data={orderId:id,model:oModel.value||q.value,carrier:oCarrier.value,country:oCountry.value,attempts:oAttempts.value,imei:imei,contact:oContact.value,payment:pay,txid:oTxid.value.trim(),status:paid?'PAID - TXID SENT':'NEW'};
+ if(ORDER_WEBHOOK){try{await fetch(ORDER_WEBHOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});
+  r.innerHTML=paid?'<span class="ok">✅ Payment confirmation sent for '+id+'.</span> We verify the TXID, then deliver the code to your contact, typically 1–48h. Refund if no code.'
+   :'<span class="ok">✅ Order '+id+' received.</span> Save this Order ID. We confirm exact price and delivery to your contact — <b>do not pay yet</b>. After paying, return here and submit again with this Order ID + your TXID.';return}catch(e){}}
+ r.innerHTML='<span class="warn">Order '+id+' ready.</span> Tap Checkout on Telegram/email to send it.';msg.value='Order ID: '+id+'\n'+msg.value+(imei?'\nIMEI: '+imei:'')+(oTxid.value?'\nTXID: '+oTxid.value:'')}
 function setUsdt(el,net,addr){document.querySelectorAll('.pay div').forEach(e=>e.classList.remove('selected'));el.classList.add('selected');usdtNet.textContent='Network: '+net;usdtAddr.value=addr;pay='USDT '+net}
 function copyUsdt(){navigator.clipboard&&navigator.clipboard.writeText(usdtAddr.value);const t=document.getElementById('toast');t.textContent='USDT address copied ✅';t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
 function copyOrder(){if(!msg.value)buildOrder();navigator.clipboard&&navigator.clipboard.writeText(msg.value);const t=document.getElementById('toast');t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
