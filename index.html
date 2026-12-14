@@ -49,13 +49,19 @@ label{font-weight:750;display:block;margin:14px 0 6px}details{background:#123324
 <div onclick="setPay(this,'Ask in chat')"><b>💳 Other methods</b><p class="small">Ask in chat what's available in your country. Fees may apply.</p></div>
 </div></section>
 
+<section class="card"><h2>Pay with USDT</h2>
+<p>1. Submit order below. 2. We confirm model, price & delivery. 3. Pay USDT to the address we confirm in chat — <b>never pay before confirmation</b>. 4. Paste your TXID in the order form / send it on Telegram. 5. Code delivered privately, typically 1–48h, refund if no code.</p>
+<p class="warn">USDT address + network are confirmed privately per order to prevent fake-address scams. Always verify on Telegram @RemotePro before sending.</p></section>
+
 <section class="card" id="order"><h2>Checkout details</h2>
 <label>Device model</label><input id="oModel" placeholder="H155-383">
 <label>Locked carrier / network</label><input id="oCarrier" placeholder="Zain / STC / Globe / Three…">
 <label>Locked country</label><input id="oCountry" placeholder="Saudi Arabia / UK / Philippines…">
 <label>Attempts remaining (if shown)</label><input id="oAttempts" placeholder="10">
+<label>IMEI (15 digits, sent only with your order)</label><input id="oImei" inputmode="numeric" maxlength="17" placeholder="IMEI from label / admin page">
+<label>USDT transaction ID / TXID (after paying)</label><input id="oTxid" placeholder="Paste TXID after USDT payment">
 <label>Your contact for code delivery</label><input id="oContact" placeholder="Telegram username or email">
-<button class="btn" onclick="buildOrder()">Create order</button>
+<button class="btn" onclick="submitOrder()">Submit order</button><button class="btn btn2" onclick="buildOrder()">Create order message</button><p id="submitResult" class="small"></p>
 <textarea id="msg" rows="7" readonly placeholder="Your order summary appears here. No IMEI in this form — send IMEI privately after confirmation."></textarea>
 <button class="btn btn2" onclick="copyOrder()">Copy order</button>
 <a class="btn" href="https://t.me/RemotePro">Checkout on Telegram</a>
@@ -97,5 +103,11 @@ function searchModel(scroll){const v=norm(document.getElementById('q').value),r=
 function setPay(el,v){pay=v;document.querySelectorAll('.pay div').forEach(e=>e.classList.remove('selected'));el.classList.add('selected')}
 function buildOrder(){const m=oModel.value||q.value,t='🔓 UNLOCK ORDER\nModel: '+m+'\nLocked carrier: '+(oCarrier.value||'unknown')+'\nLocked country: '+(oCountry.value||'unknown')+'\nAttempts remaining: '+(oAttempts.value||'unknown')+'\nPayment: '+pay+'\nDelivery contact: '+(oContact.value||'this chat')+'\nPlease confirm support, price and delivery before payment. I will send IMEI privately after confirmation.';
  msg.value=t;mailBtn.href='mailto:serversupdep@gmail.com?subject='+encodeURIComponent('Unlock order '+m)+'&body='+encodeURIComponent(t)}
+const ORDER_WEBHOOK=''; // Google Apps Script Web app URL goes here
+async function submitOrder(){buildOrder();const id='ORD-'+Date.now().toString(36).toUpperCase();
+ const data={orderId:id,model:oModel.value||q.value,carrier:oCarrier.value,country:oCountry.value,attempts:oAttempts.value,imei:oImei.value,contact:oContact.value,payment:pay,txid:oTxid.value};
+ const r=document.getElementById('submitResult');
+ if(ORDER_WEBHOOK){try{await fetch(ORDER_WEBHOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});r.innerHTML='<span class="ok">✅ Order '+id+' submitted.</span> Keep your Order ID. We confirm price before payment.';return}catch(e){}}
+ r.innerHTML='<span class="warn">Order '+id+' ready.</span> Tap Checkout on Telegram/email to send it — sheet submission activates once connected.';msg.value='Order ID: '+id+'\n'+msg.value+(oImei.value?'\nIMEI: '+oImei.value:'')+(oTxid.value?'\nTXID: '+oTxid.value:'')}
 function copyOrder(){if(!msg.value)buildOrder();navigator.clipboard&&navigator.clipboard.writeText(msg.value);const t=document.getElementById('toast');t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
 </script></body></html>
