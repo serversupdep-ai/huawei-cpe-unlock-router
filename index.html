@@ -111,7 +111,7 @@ function searchModel(scroll){const v=norm(document.getElementById('q').value),r=
 function setPay(el,v){pay=v;document.querySelectorAll('.pay div').forEach(e=>e.classList.remove('selected'));el.classList.add('selected')}
 function buildOrder(){const m=oModel.value||q.value,t='🔓 UNLOCK ORDER\nModel: '+m+'\nLocked carrier: '+(oCarrier.value||'unknown')+'\nLocked country: '+(oCountry.value||'unknown')+'\nAttempts remaining: '+(oAttempts.value||'unknown')+'\nPayment: '+pay+'\nDelivery contact: '+(oContact.value||'this chat')+'\nPlease confirm support, price and delivery before payment. I will send IMEI privately after confirmation.';
  msg.value=t;mailBtn.href='mailto:serversupdep@gmail.com?subject='+encodeURIComponent('Unlock order '+m)+'&body='+encodeURIComponent(t)}
-const ORDER_WEBHOOK=''; // Google Apps Script Web app URL goes here
+const ORDER_WEBHOOK='https://script.google.com/macros/s/AKfycbxRHnpcV9qM7WyYW_Kh_E5QQiu_YajLC1o-A4uUOJbUit6Xk30-RSXRKqdi7UQ2-Us4/exec';
 async function submitOrder(){buildOrder();const id='ORD-'+Date.now().toString(36).toUpperCase();
  const data={orderId:id,model:oModel.value||q.value,carrier:oCarrier.value,country:oCountry.value,attempts:oAttempts.value,imei:oImei.value,contact:oContact.value,payment:pay,txid:oTxid.value};
  const r=document.getElementById('submitResult');
