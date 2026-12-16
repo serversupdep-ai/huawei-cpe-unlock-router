@@ -73,6 +73,8 @@ Start in the `topics/` folder, or open a GitHub Discussion / Issue with the topi
 15. [Unlock code field greyed out — is it hard-locked?](topics/14-greyed-out-unlock-field.md) — greyed box vs exhausted attempts, checklist before paying for a code
 16. [ZLT S20 and firmware checks](topics/15-zlt-s20-and-firmware-checks.md) — ZLT S20 support, H155-381 firmware/system-info check, admin access vs simlock
 17. [Carrier sent two codes — first one invalid](topics/16-carrier-sent-two-codes.md) — H122-373 two-code pattern, attempts safety, second-hand carrier refusals
+18. [B535-932: admin access is not openline](topics/17-b535-932-admin-vs-openline.md) — admin menus vs band lock vs simlock, firmware-version check, never post IMEI/password publicly
+19. [Code rejected? It may be the wrong code type](topics/18-wrong-code-type-nck-sp-pin.md) — NCK vs SP key vs SIM PIN/PUK vs bootloader code, read the prompt before spending attempts
 
 ## Searches this repo answers
 
