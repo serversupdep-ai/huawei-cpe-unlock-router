@@ -1,4 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18639451086"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18639451086');</script>
 <title>Network Unlock — Huawei & Brovi 5G CPE Unlock Code Store</title>
 <meta name="description" content="Order Huawei/Brovi 5G CPE simlock unlock codes: H155-383, H122-373, H112, H158-381, N5368X, ZLT S20. Check model, confirm price, pay, receive code. Refund if no code.">
 <meta property="og:title" content="Network Unlock — Use any SIM"><meta property="og:description" content="Check your router model, order unlock code, refund if no code.">
@@ -119,6 +121,7 @@ async function submitOrder(){buildOrder();const r=document.getElementById('submi
  const paid=!!oTxid.value.trim();const id=oOrderId.value.trim().toUpperCase()||('ORD-'+Date.now().toString(36).toUpperCase());
  const data={orderId:id,model:oModel.value||q.value,carrier:oCarrier.value,country:oCountry.value,attempts:oAttempts.value,imei:imei,contact:oContact.value,payment:pay,txid:oTxid.value.trim(),status:paid?'PAID - TXID SENT':'NEW'};
  if(ORDER_WEBHOOK){try{await fetch(ORDER_WEBHOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});
+  if(!paid&&typeof gtag==='function'){gtag('event','conversion',{'send_to':'AW-18639451086/QdfJCJCCz84dEM7n_bdF','value':1.0,'currency':'MAD','transaction_id':id})}
   r.innerHTML=paid?'<span class="ok">✅ Payment confirmation sent for '+id+'.</span> We verify the TXID, then deliver the code to your contact, typically 1–48h. Refund if no code.'
    :'<span class="ok">✅ Order '+id+' received.</span> Save this Order ID. We confirm exact price and delivery to your contact — <b>do not pay yet</b>. After paying, return here and submit again with this Order ID + your TXID.';return}catch(e){}}
  r.innerHTML='<span class="warn">Order '+id+' ready.</span> Tap Checkout on Telegram/email to send it.';msg.value='Order ID: '+id+'\n'+msg.value+(imei?'\nIMEI: '+imei:'')+(oTxid.value?'\nTXID: '+oTxid.value:'')}
