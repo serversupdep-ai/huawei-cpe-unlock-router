@@ -76,6 +76,8 @@ Start in the `topics/` folder, or open a GitHub Discussion / Issue with the topi
 18. [B535-932: admin access is not openline](topics/17-b535-932-admin-vs-openline.md) — admin menus vs band lock vs simlock, firmware-version check, never post IMEI/password publicly
 19. [Code rejected? It may be the wrong code type](topics/18-wrong-code-type-nck-sp-pin.md) — NCK vs SP key vs SIM PIN/PUK vs bootloader code, read the prompt before spending attempts
 
+20. [Unlocked but no internet? Check the APN](topics/19-unlocked-but-no-internet-apn.md) — simlock vs APN profile vs IP type (IPv4/IPv6), checklist after a successful unlock
+
 ## Searches this repo answers
 
 Huawei CPE unlock code · Brovi unlock code · H155-381 unlock · H122-373 unlock code · H112-372 network unlock · H158-381 V5 code · H312-371 unlock · N5368X unlock · B535-932 unlock code · Huawei 5G CPE Pro unlock · Zain / STC / Vodafone / Three / Globe / WE / du router unlock · Huawei V5 16-digit code · simlock code by IMEI · ZLT S20 unlock
