@@ -28,8 +28,8 @@ label{font-weight:750;display:block;margin:14px 0 6px}details{background:#123324
 .sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(6,19,13,.97);border-top:1px solid #276044;padding:12px;text-align:center;z-index:5}
 .toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#ffc83c;color:#14210f;font-weight:850;padding:12px 18px;border-radius:999px;display:none;z-index:9}
 
-#chatFab{position:fixed;right:16px;bottom:86px;z-index:20;background:#ffc83c;color:#14210f;border:0;border-radius:999px;padding:14px 20px;font-weight:900;font-size:1rem;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.45)}
-#chatPanel{position:fixed;right:16px;bottom:150px;z-index:21;width:min(380px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 180px));display:none;flex-direction:column;background:#0d2418;border:1px solid #276044;border-radius:20px;overflow:hidden;box-shadow:0 16px 44px rgba(0,0,0,.55)}
+#chatFab{position:fixed;left:16px;bottom:86px;z-index:20;background:#ffc83c;color:#14210f;border:0;border-radius:999px;padding:14px 20px;font-weight:900;font-size:1rem;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+#chatPanel{position:fixed;left:16px;bottom:150px;z-index:21;width:min(380px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 180px));display:none;flex-direction:column;background:#0d2418;border:1px solid #276044;border-radius:20px;overflow:hidden;box-shadow:0 16px 44px rgba(0,0,0,.55)}
 #chatPanel.open{display:flex}.chatHead{background:#14532d;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
 .chatHead b{font-size:1.05rem}.chatHead button{background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer}
 #chatLog{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
@@ -109,14 +109,10 @@ label{font-weight:750;display:block;margin:14px 0 6px}details{background:#123324
 <p class="small">Guides: <a href="https://github.com/serversupdep-ai/huawei-cpe-unlock-router">GitHub</a> · Telegram @RemotePro · serversupdep@gmail.com<br>Simlock/network unlock by code only. Not affiliated with Huawei, Brovi or any carrier.</p>
 </div><div class="sticky"><a class="btn" href="#order">Order unlock</a><a class="btn btn2" href="https://t.me/RemotePro">Telegram @RemotePro</a></div>
 
-<!-- Live-agent chat (Tawk.to / Crisp) integration placeholder:
-     This panel is instant local answers + Telegram/email handoff.
-     To enable true live chat on this page, YANI must create a free
-     Tawk.to or Crisp account and paste its embed snippet / property ID here.
-     Do not fake a live agent before that account exists. -->
-<button id="chatFab" onclick="toggleChat()" aria-haspopup="dialog">💬 Chat with us</button>
+<!-- Instant FAQ help (bottom-left). Live agent chat is Tawk.to (bottom-right, embed before closing body tag). -->
+<button id="chatFab" onclick="toggleChat()" aria-haspopup="dialog">❓ Instant help</button>
 <div id="chatPanel" role="dialog" aria-label="Unlock help chat">
-<div class="chatHead"><div><b>Unlock help</b><div class="small">Instant answers · live help on Telegram/email</div></div><button onclick="toggleChat()" aria-label="Close chat">×</button></div>
+<div class="chatHead"><div><b>Unlock help</b><div class="small">Instant answers · live chat bottom-right</div></div><button onclick="toggleChat()" aria-label="Close chat">×</button></div>
 <div id="chatLog"></div>
 <div class="chatQuick">
 <button onclick="askChat('models')">Supported models?</button>
@@ -188,4 +184,18 @@ function sendChat(){const i=document.getElementById('chatInput'),v=i.value.trim(
  else if(/imei|serial/.test(t))k='imei';
  else if(/order|buy|how|start/.test(t))k='order';
  setTimeout(()=>chatAdd(k?CHAT_ANSWERS[k]:"I can answer about supported models, ordering, price, BTC/LTC/USDT payment, delivery/refund, attempts and IMEI.\nFor anything else, live help: Telegram @RemotePro or email serversupdep@gmail.com — send your exact model + locked carrier (IMEI privately only, after price confirmation).",'bot'),250)}
-</script></body></html>
+</script>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b293f940f15fa986e1a5b48/1kaci0n7s';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</body></html>
