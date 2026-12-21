@@ -84,6 +84,7 @@ Start in the `topics/` folder, or open a GitHub Discussion / Issue with the topi
 21. ["Try all four codes" — generator advice that burns attempts](topics/20-try-all-four-codes.md) — V1/V2/V3/flash generators vs 16-digit V5, B2328/B2338/B2368/B900 note, read the prompt before spending attempts
 22. ["Invalid SIM" but nowhere to enter a code](topics/21-no-unlock-prompt-invalid-sim.md) — no unlock prompt at all vs greyed-out field vs "Enter Unblock Code", checklist before paying for a code
 23. ["Eligibility check" first, "premium service" later](topics/22-eligibility-check-premium-upsell.md) — H155-383/Zain upsell pattern in unlock-site reviews, one total price + refund rule in writing before paying
+24. [Band lock, cell lock, location lock — none of them is a simlock](topics/23-band-location-lock-not-simlock.md) — band/cell selection vs carrier simlock vs SIM-side location/approved-device blocking (incl. H155-386 note), which lock do you have?
 
 ## Searches this repo answers
 
