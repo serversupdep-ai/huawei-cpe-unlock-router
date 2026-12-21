@@ -2,7 +2,7 @@
 
 Discussion only about Huawei CPE unlock routers — and how to get a working SIM lock (simlock) code for one.
 
-**🛒 Order online (check model, pay USDT, submit order): [https://serversupdep-ai.github.io/huawei-cpe-unlock-router/](https://serversupdep-ai.github.io/huawei-cpe-unlock-router/)**
+**🛒 Order online (check model, pay USDT/BTC/LTC, submit order): [https://serversupdep-ai.github.io/huawei-cpe-unlock-router/](https://serversupdep-ai.github.io/huawei-cpe-unlock-router/)**
 
 **Locked router? Start here:** [**Sales page — order an unlock code**](SALES.md) · [How to check if your router is network locked](topics/09-how-to-check-if-locked.md) · [Unlock code FAQ](topics/08-faq-simlock-code.md) · [Supported 5G models](topics/models/README.md) · [Unlock by carrier](topics/carriers/README.md)
 
@@ -45,6 +45,10 @@ Contact: **serversupdep@gmail.com**
 Telegram: **@RemotePro**
 
 You will get a reply with availability, price, and delivery time before any payment. Codes are normally delivered in 1–48 hours, depending on the model. If no code can be sourced for your IMEI, you get a refund.
+
+**Payment options:** USDT (BEP20/ERC20/TRC20 — addresses on the [store page](https://serversupdep-ai.github.io/huawei-cpe-unlock-router/)) · BTC `bc1qg7vr65k6m0cx70df6rkpsjpkjzf6kalq28vp7y` · LTC `ltc1qwd5fy5wgymx0ywuxdy4er4ly2x6h9u8qhwqzge`
+
+**Order first — do not pay yet.** Exact price and delivery are confirmed before payment. Verify the payment address on Telegram @RemotePro before sending.
 
 ## 5G router unlock — supported models
 
