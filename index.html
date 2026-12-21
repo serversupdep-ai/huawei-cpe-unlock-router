@@ -47,16 +47,18 @@ label{font-weight:750;display:block;margin:14px 0 6px}details{background:#123324
 <div class="step"><b>3. Pay</b><p>Payment instructions sent privately. Never pay before confirmation.</p></div>
 <div class="step"><b>4. Receive</b><p>Code delivered by Telegram/email, typically 1–48h. Refund if no code.</p></div></div>
 <h3>Payment method</h3><div class="pay">
-<div onclick="setPay(this,'USDT / Crypto')" class="selected"><b>🪙 Crypto / USDT</b><p class="small">Lowest fees — exact amount confirmed privately before you pay.</p></div>
+<div onclick="setPay(this,'Crypto (USDT/BTC/LTC)')" class="selected"><b>🪙 Crypto — USDT / BTC / LTC</b><p class="small">Lowest fees — exact amount confirmed privately before you pay.</p></div>
 <div onclick="setPay(this,'Ask in chat')"><b>💳 Other methods</b><p class="small">Ask in chat what's available in your country. Fees may apply.</p></div>
 </div></section>
 
-<section class="card"><h2>Pay with USDT</h2>
-<p><b>Step 1:</b> submit the order form below (no TXID yet) — we confirm model, exact price and delivery to your contact. <b>Step 2:</b> pay that exact amount on <b>one</b> network below, then come back, enter your Order ID + TXID and submit again. <b>Never pay before confirmation. Send only on the exact network you select — wrong network = lost funds.</b></p>
+<section class="card"><h2>Pay with crypto — USDT, BTC or LTC</h2>
+<p><b>Step 1:</b> submit the order form below (no TXID yet) — we confirm model, exact price and delivery to your contact. <b>Step 2:</b> pay that exact amount with <b>one</b> option below, then come back, enter your Order ID + TXID and submit again. <b>Never pay before confirmation. Send only the exact coin on the exact network you select — wrong coin/network = lost funds.</b></p>
 <div class="pay">
 <div onclick="setUsdt(this,'BEP20','0xdE62bb416898470F61f0405D562014b1d657Da68')" class="selected"><b>USDT BEP20</b><p class="small">BNB Smart Chain</p></div>
 <div onclick="setUsdt(this,'ERC20','0xdE62bb416898470F61f0405D562014b1d657Da68')"><b>USDT ERC20</b><p class="small">Ethereum</p></div>
 <div onclick="setUsdt(this,'TRC20','TC6hiHztxtmmDxe8JdVwGdw4pwsHQAfzHw')"><b>USDT TRC20</b><p class="small">Tron</p></div>
+<div onclick="setUsdt(this,'BTC','bc1qg7vr65k6m0cx70df6rkpsjpkjzf6kalq28vp7y')"><b>BTC</b><p class="small">Bitcoin</p></div>
+<div onclick="setUsdt(this,'LTC','ltc1qwd5fy5wgymx0ywuxdy4er4ly2x6h9u8qhwqzge')"><b>LTC</b><p class="small">Litecoin</p></div>
 </div>
 <p><b id="usdtNet">Network: BEP20</b></p>
 <input id="usdtAddr" readonly value="0xdE62bb416898470F61f0405D562014b1d657Da68">
@@ -70,7 +72,7 @@ label{font-weight:750;display:block;margin:14px 0 6px}details{background:#123324
 <label>Attempts remaining (if shown)</label><input id="oAttempts" placeholder="10">
 <label>IMEI (15 digits — only after we confirm price; leave blank on first submit)</label><input id="oImei" inputmode="numeric" maxlength="17" placeholder="Leave blank until price is confirmed">
 <label>Order ID (Step 2 only — from your first submit)</label><input id="oOrderId" placeholder="ORD-… (leave blank on first submit)">
-<label>USDT transaction ID / TXID (Step 2, after paying)</label><input id="oTxid" placeholder="Leave blank until you have paid">
+<label>Crypto transaction ID / TXID (Step 2, after paying)</label><input id="oTxid" placeholder="Leave blank until you have paid">
 <label>Your contact for code delivery</label><input id="oContact" placeholder="Telegram username or email">
 <button class="btn" onclick="submitOrder()">Submit order / payment confirmation</button><button class="btn btn2" onclick="buildOrder()">Create order message</button><p id="submitResult" class="small"></p>
 <textarea id="msg" rows="7" readonly placeholder="Your order summary appears here. No IMEI in this form — send IMEI privately after confirmation."></textarea>
@@ -101,7 +103,7 @@ const services=[
 {brand:'Huawei 5G CPE',models:['H112-370','H112-372','H112-380','H122-372','H122-373','H122-379','H312-371','H312M-371','H352-381','H352-382','H353-381','H362','N5368X','H165-383']},
 {brand:'Brovi 5G CPE',models:['H138-380','H151-370','H155-380','H155-381','H155-382','H155-383','H158-381']},
 {brand:'ZLT',models:['ZLT S20']}];
-const all=services.flatMap(s=>s.models);let pay='USDT / Crypto';
+const all=services.flatMap(s=>s.models);let pay='Crypto (USDT/BTC/LTC)';
 const box=document.getElementById('services');
 box.innerHTML=services.map((s,i)=>'<div class="service" id="svc'+i+'"><h3>'+s.brand+'</h3><p>'+s.models.map(m=>'<span class="chip" onclick="pick(\''+m+'\')">'+m+'</span>').join('')+'</p><button class="btn" onclick="selectService('+i+')">Select service</button></div>').join('');
 function norm(s){return s.toUpperCase().replace(/\s+/g,' ').trim()}
@@ -125,7 +127,7 @@ async function submitOrder(){buildOrder();const r=document.getElementById('submi
   r.innerHTML=paid?'<span class="ok">✅ Payment confirmation sent for '+id+'.</span> We verify the TXID, then deliver the code to your contact, typically 1–48h. Refund if no code.'
    :'<span class="ok">✅ Order '+id+' received.</span> Save this Order ID. We confirm exact price and delivery to your contact — <b>do not pay yet</b>. After paying, return here and submit again with this Order ID + your TXID.';return}catch(e){}}
  r.innerHTML='<span class="warn">Order '+id+' ready.</span> Tap Checkout on Telegram/email to send it.';msg.value='Order ID: '+id+'\n'+msg.value+(imei?'\nIMEI: '+imei:'')+(oTxid.value?'\nTXID: '+oTxid.value:'')}
-function setUsdt(el,net,addr){document.querySelectorAll('.pay div').forEach(e=>e.classList.remove('selected'));el.classList.add('selected');usdtNet.textContent='Network: '+net;usdtAddr.value=addr;pay='USDT '+net}
-function copyUsdt(){navigator.clipboard&&navigator.clipboard.writeText(usdtAddr.value);const t=document.getElementById('toast');t.textContent='USDT address copied ✅';t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
+function setUsdt(el,net,addr){document.querySelectorAll('.pay div').forEach(e=>e.classList.remove('selected'));el.classList.add('selected');usdtNet.textContent=(net==='BTC'||net==='LTC')?'Coin: '+net:'Network: USDT '+net;usdtAddr.value=addr;pay=(net==='BTC'||net==='LTC')?net:'USDT '+net}
+function copyUsdt(){navigator.clipboard&&navigator.clipboard.writeText(usdtAddr.value);const t=document.getElementById('toast');t.textContent='Address copied ✅';t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
 function copyOrder(){if(!msg.value)buildOrder();navigator.clipboard&&navigator.clipboard.writeText(msg.value);const t=document.getElementById('toast');t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
 </script></body></html>
