@@ -85,6 +85,7 @@ Start in the `topics/` folder, or open a GitHub Discussion / Issue with the topi
 22. ["Invalid SIM" but nowhere to enter a code](topics/21-no-unlock-prompt-invalid-sim.md) — no unlock prompt at all vs greyed-out field vs "Enter Unblock Code", checklist before paying for a code
 23. ["Eligibility check" first, "premium service" later](topics/22-eligibility-check-premium-upsell.md) — H155-383/Zain upsell pattern in unlock-site reviews, one total price + refund rule in writing before paying
 24. [Band lock, cell lock, location lock — none of them is a simlock](topics/23-band-location-lock-not-simlock.md) — band/cell selection vs carrier simlock vs SIM-side location/approved-device blocking (incl. H155-386 note), which lock do you have?
+25. [Factory reset will not unlock your router](topics/24-factory-reset-wont-unlock.md) — reset clears settings only, simlock and attempts counter survive; a real unlock also survives resets
 
 ## Searches this repo answers
 
