@@ -86,6 +86,7 @@ Start in the `topics/` folder, or open a GitHub Discussion / Issue with the topi
 23. ["Eligibility check" first, "premium service" later](topics/22-eligibility-check-premium-upsell.md) — H155-383/Zain upsell pattern in unlock-site reviews, one total price + refund rule in writing before paying
 24. [Band lock, cell lock, location lock — none of them is a simlock](topics/23-band-location-lock-not-simlock.md) — band/cell selection vs carrier simlock vs SIM-side location/approved-device blocking (incl. H155-386 note), which lock do you have?
 25. [Factory reset will not unlock your router](topics/24-factory-reset-wont-unlock.md) — reset clears settings only, simlock and attempts counter survive; a real unlock also survives resets
+26. [Second-hand carrier router? Check you actually own it](topics/25-loaned-router-ownership-check.md) — loaned-equipment terms, proof of purchase, wrong-IMEI warning, checklist before paying to unlock a used unit
 
 ## Searches this repo answers
 
