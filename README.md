@@ -88,6 +88,7 @@ Start in the `topics/` folder, or open a GitHub Discussion / Issue with the topi
 25. [Factory reset will not unlock your router](topics/24-factory-reset-wont-unlock.md) — reset clears settings only, simlock and attempts counter survive; a real unlock also survives resets
 26. [Second-hand carrier router? Check you actually own it](topics/25-loaned-router-ownership-check.md) — loaned-equipment terms, proof of purchase, wrong-IMEI warning, checklist before paying to unlock a used unit
 27. [Can't log in at 192.168.8.1? That is not a simlock](topics/26-admin-login-is-not-simlock.md) — Wi-Fi password vs admin login vs simlock, login lockout/one-session, H165-383/H168-383 variant check
+28. [Buying a second-hand locked CPE: 5 checks before you pay the seller](topics/27-buying-second-hand-locked-cpe-checks.md) — exact label model, code prompt + attempts remaining, label/admin IMEI match (private), own-router only, bands/APN/SIM-plan check after unlocking
 
 ## Searches this repo answers
 
