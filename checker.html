@@ -1,14 +1,23 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free 60-second check — Router Unlock Help</title>
-<style>body{font-family:system-ui,sans-serif;max-width:560px;margin:24px auto;padding:0 16px;line-height:1.5}
-label{display:block;margin:14px 0 4px;font-weight:600}select,input{width:100%;padding:10px;font-size:16px}
+<title>IMEI / SN carrier check — Router Unlock Help</title>
+<style>body{font-family:system-ui,sans-serif;max-width:600px;margin:24px auto;padding:0 16px;line-height:1.5}
+label{display:block;margin:14px 0 4px;font-weight:600}select,input{width:100%;padding:10px;font-size:16px;box-sizing:border-box}
 button{margin-top:18px;padding:12px 20px;font-size:16px;cursor:pointer}
 #out{margin-top:18px;padding:14px;border:1px solid #888;border-radius:8px;display:none}
-.warn{color:#b00;font-weight:600}</style></head><body>
-<h1>Free 60-second SIM-lock check</h1>
-<p>Insert another carrier's SIM, open the router web page, then answer:</p>
+.warn{color:#b00;font-weight:600}.hint{color:#555;font-size:14px}
+code{word-break:break-all}</style></head><body>
+<h1>Which carrier is my router locked to?</h1>
+<p>Free IMEI / SN carrier check. Your IMEI and SN are checked
+<b>only in this browser</b> — never sent, never stored, and cleared after
+the check. Only the TAC (first 8 digits) and a masked SN go into the
+message you choose to send.</p>
+<p class="hint">Honest note: for Huawei/Brovi routers the IMEI TAC identifies
+the model and the SN identifies the unit — neither encodes the carrier.
+So this check names your carrier from what you can see (logo, original SIM,
+web page) and otherwise gives the candidates for your country. Anyone
+claiming carrier from TAC alone for these routers is guessing.</p>
 <label>Exact model (from the label)</label><select id="model"><option>H155-381</option>
 <option>H155-383</option>
 <option>H155-380</option>
@@ -31,37 +40,104 @@ button{margin-top:18px;padding:12px 20px;font-size:16px;cursor:pointer}
 <option>H165-383</option>
 <option>H151-370</option>
 <option>H155-382</option><option>Other / not listed</option></select>
-<label>Carrier + country</label><input id="carrier" placeholder="e.g. Zain, Saudi Arabia">
-<label>Does it ask for an unlock / NCK code?</label>
+<label>IMEI — optional, 15 digits or first 8 (TAC) only</label>
+<input id="imei" inputmode="numeric" autocomplete="off" placeholder="e.g. 86xxxxxx (TAC only is enough)">
+<label>Serial number (SN) — optional, from the label</label>
+<input id="sn" autocomplete="off" placeholder="16 characters on the label">
+<label>Country where it was bought / first used</label>
+<select id="country"><option value="">Not sure</option><option>Saudi Arabia</option>
+<option>UAE</option>
+<option>Kuwait</option>
+<option>Qatar</option>
+<option>Oman</option>
+<option>Bahrain</option>
+<option>Iraq</option>
+<option>Jordan</option>
+<option>Egypt</option>
+<option>Morocco</option>
+<option>South Africa</option>
+<option>Nigeria</option>
+<option>Kenya</option>
+<option>Pakistan</option>
+<option>Philippines</option>
+<option>UK</option>
+<option>Germany</option>
+<option>Australia</option>
+<option>Other / not listed</option></select>
+<label>Carrier if you know it</label><select id="carrier"><option value="">Don't know — help me identify</option></select>
+<label>Logo / brand you can see (router, box, original SIM, or web page)</label>
+<input id="brand" placeholder="e.g. Zain, du, STC — leave empty if none">
+<label>Does another carrier's SIM ask for an unlock / NCK code?</label>
 <select id="prompt"><option value="yes">Yes, it asks for a code</option>
 <option value="no">No prompt / insert correct SIM</option>
 <option value="unsure">Not sure yet</option></select>
 <label>Attempts left (shown on the prompt)</label>
 <select id="attempts"><option value="many">5 or more</option><option value="few">1–4</option>
 <option value="zero">0 — no attempts left</option><option value="unknown">Not shown / unknown</option></select>
-<p class="warn">Never post IMEI publicly. This page never asks for it.</p>
-<button onclick="check()">Check my next step</button>
+<p class="warn">Never post IMEI publicly. Send full IMEI only privately, only when asked.</p>
+<button onclick="check()">Identify my carrier</button>
 <div id="out"></div>
 <script>
-const C={"store": "https://serversupdep-ai.github.io/huawei-cpe-unlock-router/?utm_source=checker&utm_medium=lead-magnet&utm_campaign=keyword", "contact": "Telegram @RemotePro", "keyword": "ROUTER", "warn": "Never post IMEI publicly.", "guarantee": "Price + delivery confirmed before payment, full refund if no code."};
+const C={"store": "https://serversupdep-ai.github.io/huawei-cpe-unlock-router/?utm_source=checker&utm_medium=carrier-check&utm_campaign=keyword", "contact": "Telegram @RemotePro", "keyword": "ROUTER", "warn": "Never post IMEI publicly.", "carriers": {"Saudi Arabia": ["STC", "Zain", "Mobily", "Salam"], "UAE": ["du", "e& (Etisalat)", "Virgin Mobile UAE"], "Kuwait": ["Zain", "stc", "Ooredoo"], "Qatar": ["Ooredoo", "Vodafone Qatar"], "Oman": ["Omantel", "Ooredoo", "Vodafone Oman"], "Bahrain": ["Batelco", "Zain", "stc Bahrain"], "Iraq": ["Zain", "Asiacell", "Korek"], "Jordan": ["Zain", "Orange", "Umniah"], "Egypt": ["Vodafone Egypt", "Orange Egypt", "Etisalat Egypt", "WE"], "Morocco": ["Maroc Telecom", "Orange Morocco", "Inwi"], "South Africa": ["MTN", "Vodacom", "Telkom", "Rain"], "Nigeria": ["MTN", "Airtel", "Glo"], "Kenya": ["Safaricom", "Airtel Kenya"], "Pakistan": ["Zong", "Jazz", "Telenor Pakistan"], "Philippines": ["PLDT", "Globe", "Smart"], "UK": ["Three", "EE", "Vodafone UK", "O2"], "Germany": ["Vodafone DE", "Telekom", "O2 DE"], "Australia": ["Optus", "Telstra", "Vodafone AU"], "Other / not listed": []}, "suffixHints": {"-380": "du / Gulf variants commonly use this suffix", "-381": "Zain / STC / PLDT and other variants use this suffix", "-382": "STC and other Gulf variants use this suffix", "-383": "Zain and other variants use this suffix"}};
+const $=id=>document.getElementById(id);
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+$('country').addEventListener('change',()=>{
+  const list=C.carriers[$('country').value]||[];
+  $('carrier').innerHTML='<option value="">Don\'t know — help me identify</option>'+
+    list.map(c=>'<option>'+esc(c)+'</option>').join('');
+});
+function luhn(d){let t=0,a=false;for(let i=d.length-1;i>=0;i--){let n=+d[i];
+  if(a){n=n*2>9?n*2-9:n*2;}t+=n;a=!a;}return t%10===0;}
+function parseImei(raw){const d=(raw||'').replace(/\D/g,'');
+  if(!d)return null;
+  if(d.length===8)return{tac:d,masked:d+'*******'};
+  if(d.length!==15)return{error:'IMEI must be 15 digits (got '+d.length+'), or enter only the first 8 (TAC).'};
+  if(!luhn(d))return{error:'IMEI check digit fails — one digit is mistyped. Re-read the label; do not guess.'};
+  return{tac:d.slice(0,8),masked:d.slice(0,8)+'*****'+d.slice(-2)};}
+function parseSn(raw){const s=(raw||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+  if(!s)return null;
+  if(s.length<12||s.length>20)return{error:'SN is usually 16 characters (got '+s.length+'). Check the label under the router.'};
+  return{masked:s.slice(0,4)+'*'.repeat(s.length-6)+s.slice(-2)};}
+function identify(country,brand,model){
+  const candidates=C.carriers[country]||[];
+  if(brand){const all=[].concat(...Object.values(C.carriers));
+    for(const c of all){const base=c.split(' (')[0].toLowerCase();
+      if(brand.toLowerCase()===base||base.includes(brand.toLowerCase())||
+         brand.toLowerCase().includes(base))
+        return{carrier:c,how:'from the brand you can see ('+brand+')',candidates};}}
+  const suffix=Object.keys(C.suffixHints).find(s=>model.endsWith(s));
+  return{carrier:null,candidates,suffixHint:suffix?C.suffixHints[suffix]:''};}
 function check(){
-  const m=document.getElementById('model').value, car=document.getElementById('carrier').value.trim(),
-        p=document.getElementById('prompt').value, a=document.getElementById('attempts').value;
+  const m=$('model').value,country=$('country').value,brand=$('brand').value.trim(),
+        known=$('carrier').value,p=$('prompt').value,a=$('attempts').value;
+  const imei=parseImei($('imei').value),sn=parseSn($('sn').value);
+  $('imei').value='';$('sn').value='';  // clear full identifiers immediately
+  const out=$('out');out.style.display='block';
+  const err=(imei&&imei.error)||(sn&&sn.error);
+  if(err){out.innerHTML='<p class="warn">'+esc(err)+'</p>';return;}
+  const id=known?{carrier:known,how:'selected by you',candidates:[]}
+                :identify(country,brand,m);
   let v='';
-  if(a==='zero') v='Attempts are 0: a code has nowhere to go and nobody should sell you one. Ask the original carrier about a free/official unlock or replacement first.';
-  else if(p==='no') v='No unlock prompt means a code may have nowhere to be entered. Recheck via the router web page (not only the app) with the other SIM inserted; if still no prompt, ask the original carrier first — do not flash firmware or guess codes.';
-  else if(p==='unsure') v='Do the 60-second check first: other SIM in, router web page open, note the prompt + attempts. Never guess codes — attempts burn.';
-  else v='Good: prompt + attempts left means the code route can be checked for your exact unit. Price is confirmed privately before any payment.';
-  const msg=C.keyword+' '+m+(car?' '+car:'')+' prompt:'+p+' attempts:'+a;
-  document.getElementById('out').style.display='block';
-  document.getElementById('out').innerHTML='<p>'+v+'</p><p><b>Send this exact line</b> ('+C.contact+'):</p>'+
-    '<p><code>'+msg+'</code></p><p>'+C.guarantee+'</p>'+
-    (C.store?'<p><a href="'+C.store+'">Order form (price confirmed before payment)</a></p>':'');
-  // Optional: if LeadFlow inbound webhook is reachable from where this page
-  // is hosted, uncomment and set the URL. Nothing is sent by default.
-  // fetch('https://YOUR-LEADFLOW-HOST/api/webhook/lead',{method:'POST',
-  //   headers:{'Content-Type':'application/json'},
-  //   body:JSON.stringify({product:'unlock',channel:'checker',
-  //     handle:'',url:location.href,text:msg})}).catch(()=>{});
+  if(id.carrier)v='<b>Carrier: '+esc(id.carrier)+'</b> ('+esc(id.how)+').';
+  else{v='<b>Carrier not identifiable from IMEI/SN alone</b> for this router.';
+    if(id.candidates.length)v+=' In '+esc(country)+' these carriers sell locked units: <b>'+
+      id.candidates.map(esc).join(', ')+'</b>.';
+    if(id.suffixHint)v+=' Model hint: '+esc(id.suffixHint)+' (hint only, not proof).';
+    v+=' Check: logo on router/box, brand on the original SIM, logo on the '+
+       'router web page, country/shop where bought — then send the line below '+
+       'and I identify it privately before anything is quoted.';}
+  if(imei)v+='<br>IMEI valid. TAC <b>'+imei.tac+'</b> (model code), masked '+imei.masked+'.';
+  if(sn)v+='<br>SN format OK, masked '+sn.masked+' (SN = unit/production, not carrier).';
+  if(a==='zero')v+='<br><span class="warn">Attempts are 0: a code has nowhere to go — ask the original carrier about official unlock/replacement first.</span>';
+  else if(p==='no')v+='<br>No unlock prompt: recheck via the router web page with the other SIM inserted before paying anyone.';
+  else if(p==='yes')v+='<br>Prompt + attempts left: the code route can be checked for your exact unit once carrier is confirmed.';
+  const msg=C.keyword+' '+m+' carrier:'+(id.carrier||'unknown')+
+    (country?' country:'+country:'')+(imei?' TAC:'+imei.tac:'')+
+    (sn?' SN:'+sn.masked:'')+' prompt:'+p+' attempts:'+a+
+    ' please identify carrier + next step';
+  out.innerHTML='<p>'+v+'</p><p><b>Send this exact line</b> ('+esc(C.contact)+'):</p>'+
+    '<p><code>'+esc(msg)+'</code></p>'+
+    '<button onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.m)" data-m="'+esc(msg)+'">Copy line</button>'+
+    (C.store?'<p><a href="'+C.store+'">Order form (carrier confirmed first)</a></p>':'');
 }
 </script></body></html>
