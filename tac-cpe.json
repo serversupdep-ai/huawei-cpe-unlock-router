@@ -1,0 +1,23 @@
+{
+ "note": "TAC = model only, not carrier",
+ "source": "MoazEb/tac-database (MIT) https://github.com/MoazEb/tac-database",
+ "tac": {
+  "86012704": "Huawei H112-371",
+  "86012901": "Huawei H670",
+  "86049105": "ZLT S20",
+  "86119206": "Brovi H155-380",
+  "86182604": "Huawei H112-373",
+  "86246904": "Huawei H112-508",
+  "86464904": "Huawei H112-560",
+  "86548004": "Huawei H312-371",
+  "86590308": "Brovi H155-383",
+  "86650704": "Huawei H312-371",
+  "86670908": "Brovi H168-383",
+  "86705906": "Brovi H155-580",
+  "86733304": "Huawei H112-376",
+  "86767104": "Huawei H112-371",
+  "86773004": "Huawei H112-375",
+  "86877308": "Brovi H155-383",
+  "86984208": "Brovi H155-383"
+ }
+}

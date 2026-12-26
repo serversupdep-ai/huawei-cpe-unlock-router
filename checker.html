@@ -74,8 +74,14 @@ Wi-Fi name and firmware version often carry the original carrier.</p>
 <input id="apn" placeholder="e.g. Zain 5G, jawalnet, du — leave empty if none">
 <label>Default Wi-Fi name (SSID on the label)</label>
 <input id="ssid" placeholder="e.g. Zain-5G-XXXX, HUAWEI-XXXX">
-<label>Software / firmware version (web page → device info)</label>
-<input id="fw" placeholder="copy the full version string">
+<label>Software version (192.168.8.1 → Device Information)</label>
+<input id="fw" placeholder="copy the full version string, e.g. 4.0.0.5(H5568SP1C9831)">
+<p class="hint">The software customization build is carrier-specific — this
+one field often identifies the carrier variant privately.</p>
+<label>Original SIM ICCID — optional, first 7 digits only</label>
+<input id="iccid" inputmode="numeric" autocomplete="off" placeholder="89xxxxx — first 7 digits only, never the full number">
+<p class="hint">89 + country + issuer identifies the original SIM's carrier.
+Only the first 7 digits are used; the field is cleared after the check.</p>
 <p class="hint"><b>Free SIM test (best proof):</b> insert each candidate
 carrier's SIM one by one. Never type a guessed code. If one carrier's SIM
 connects with no unlock prompt while another asks for a code, the working
@@ -93,9 +99,12 @@ carrier is the locking carrier.</p>
 <option value="zero">0 — no attempts left</option><option value="unknown">Not shown / unknown</option></select>
 <p class="warn">Never post IMEI publicly. Send full IMEI only privately, only when asked.</p>
 <button onclick="check()">Identify my carrier</button>
+<p class="hint">Model lookup runs locally in your browser from a built-in
+CPE TAC table (MoazEb/tac-database, MIT). TAC = model only, not carrier;
+unknown TAC falls back to the label model above.</p>
 <div id="out"></div>
 <script>
-const C={"store": "https://serversupdep-ai.github.io/huawei-cpe-unlock-router/?utm_source=checker&utm_medium=carrier-check&utm_campaign=keyword", "contact": "Telegram @RemotePro", "keyword": "ROUTER", "warn": "Never post IMEI publicly.", "carriers": {"Saudi Arabia": ["STC", "Zain", "Mobily", "Salam"], "UAE": ["du", "e& (Etisalat)", "Virgin Mobile UAE"], "Kuwait": ["Zain", "stc", "Ooredoo"], "Qatar": ["Ooredoo", "Vodafone Qatar"], "Oman": ["Omantel", "Ooredoo", "Vodafone Oman"], "Bahrain": ["Batelco", "Zain", "stc Bahrain"], "Iraq": ["Zain", "Asiacell", "Korek"], "Jordan": ["Zain", "Orange", "Umniah"], "Egypt": ["Vodafone Egypt", "Orange Egypt", "Etisalat Egypt", "WE"], "Morocco": ["Maroc Telecom", "Orange Morocco", "Inwi"], "South Africa": ["MTN", "Vodacom", "Telkom", "Rain"], "Nigeria": ["MTN", "Airtel", "Glo"], "Kenya": ["Safaricom", "Airtel Kenya"], "Pakistan": ["Zong", "Jazz", "Telenor Pakistan"], "Philippines": ["PLDT", "Globe", "Smart"], "UK": ["Three", "EE", "Vodafone UK", "O2"], "Germany": ["Vodafone DE", "Telekom", "O2 DE"], "Australia": ["Optus", "Telstra", "Vodafone AU"], "Other / not listed": []}, "suffixHints": {"-380": "du / Gulf variants commonly use this suffix", "-381": "Zain / STC / PLDT and other variants use this suffix", "-382": "STC and other Gulf variants use this suffix", "-383": "Zain and other variants use this suffix"}};
+const C={"store": "https://serversupdep-ai.github.io/huawei-cpe-unlock-router/?utm_source=checker&utm_medium=carrier-check&utm_campaign=keyword", "contact": "Telegram @RemotePro", "keyword": "ROUTER", "warn": "Never post IMEI publicly.", "carriers": {"Saudi Arabia": ["STC", "Zain", "Mobily", "Salam"], "UAE": ["du", "e& (Etisalat)", "Virgin Mobile UAE"], "Kuwait": ["Zain", "stc", "Ooredoo"], "Qatar": ["Ooredoo", "Vodafone Qatar"], "Oman": ["Omantel", "Ooredoo", "Vodafone Oman"], "Bahrain": ["Batelco", "Zain", "stc Bahrain"], "Iraq": ["Zain", "Asiacell", "Korek"], "Jordan": ["Zain", "Orange", "Umniah"], "Egypt": ["Vodafone Egypt", "Orange Egypt", "Etisalat Egypt", "WE"], "Morocco": ["Maroc Telecom", "Orange Morocco", "Inwi"], "South Africa": ["MTN", "Vodacom", "Telkom", "Rain"], "Nigeria": ["MTN", "Airtel", "Glo"], "Kenya": ["Safaricom", "Airtel Kenya"], "Pakistan": ["Zong", "Jazz", "Telenor Pakistan"], "Philippines": ["PLDT", "Globe", "Smart"], "UK": ["Three", "EE", "Vodafone UK", "O2"], "Germany": ["Vodafone DE", "Telekom", "O2 DE"], "Australia": ["Optus", "Telstra", "Vodafone AU"], "Other / not listed": []}, "suffixHints": {"-380": "du / Gulf variants commonly use this suffix", "-381": "Zain / STC / PLDT and other variants use this suffix", "-382": "STC and other Gulf variants use this suffix", "-383": "Zain and other variants use this suffix"}, "tac": {"86012704": "Huawei H112-371", "86012901": "Huawei H670", "86049105": "ZLT S20", "86119206": "Brovi H155-380", "86182604": "Huawei H112-373", "86246904": "Huawei H112-508", "86464904": "Huawei H112-560", "86548004": "Huawei H312-371", "86590308": "Brovi H155-383", "86650704": "Huawei H312-371", "86670908": "Brovi H168-383", "86705906": "Brovi H155-580", "86733304": "Huawei H112-376", "86767104": "Huawei H112-371", "86773004": "Huawei H112-375", "86877308": "Brovi H155-383", "86984208": "Brovi H155-383"}};
 const $=id=>document.getElementById(id);
 function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
 $('country').addEventListener('change',()=>{
@@ -114,6 +123,10 @@ function parseImei(raw){const d=(raw||'').replace(/\D/g,'');
   if(d.length!==15)return{error:'IMEI must be 15 digits (got '+d.length+'), or enter only the first 8 (TAC).'};
   if(!luhn(d))return{error:'IMEI check digit fails — one digit is mistyped. Re-read the label; do not guess.'};
   return{tac:d.slice(0,8),masked:d.slice(0,8)+'*****'+d.slice(-2)};}
+function parseIccid(raw){const d=(raw||'').replace(/\D/g,'');
+  if(!d)return null;
+  if(d.length<7||!d.startsWith('89'))return{error:'ICCID starts with 89 — enter only the first 7 digits of the original SIM.'};
+  return{prefix:d.slice(0,7)};}
 function parseSn(raw){const s=(raw||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
   if(!s)return null;
   if(s.length<12||s.length>20)return{error:'SN is usually 16 characters (got '+s.length+'). Check the label under the router.'};
@@ -144,10 +157,11 @@ function check(){
   const ev={brand:$('brand').value.trim(),apn:$('apn').value.trim(),
     ssid:$('ssid').value.trim(),fw:$('fw').value.trim(),
     simworks:$('simworks').value,simprompts:$('simprompts').value};
-  const imei=parseImei($('imei').value),sn=parseSn($('sn').value);
-  $('imei').value='';$('sn').value='';  // clear full identifiers immediately
+  const imei=parseImei($('imei').value),sn=parseSn($('sn').value),
+        iccid=parseIccid($('iccid').value);
+  $('imei').value='';$('sn').value='';$('iccid').value='';  // clear full identifiers immediately
   const out=$('out');out.style.display='block';
-  const err=(imei&&imei.error)||(sn&&sn.error);
+  const err=(imei&&imei.error)||(sn&&sn.error)||(iccid&&iccid.error);
   if(err){out.innerHTML='<p class="warn">'+esc(err)+'</p>';return;}
   const id=known?{carrier:known,how:'selected by you',candidates:[]}
                 :identify(country,ev,m);
@@ -165,7 +179,12 @@ function check(){
        'SN on consumer.huawei.com confirms warranty country only. Then send '+
        'the line below (photo of label/box/web page privately, IMEI covered) '+
        'and I identify it free before anything is quoted.';}
+  const tacModel=imei?(C.tac[imei.tac]||null):null;
   if(imei)v+='<br>IMEI valid. TAC <b>'+imei.tac+'</b> (model code), masked '+imei.masked+'.';
+  if(tacModel)v+='<br>TAC lookup (local database): <b>'+esc(tacModel)+'</b> — model only, not carrier.'+
+    (tacModel.toUpperCase().includes(m.toUpperCase())?'':' <span class="warn">Differs from selected model '+esc(m)+' — trust the label and send both.</span>');
+  else if(imei)v+='<br>TAC not in local CPE table yet — label model above is used; send the line and it helps grow the table.';
+  if(iccid)v+='<br>Original SIM ICCID prefix '+iccid.prefix+' (89+country+issuer) included — identifies the SIM carrier privately.';
   if(sn)v+='<br>SN format OK, masked '+sn.masked+' (SN = unit/production, not carrier).';
   if(a==='zero')v+='<br><span class="warn">Attempts are 0: a code has nowhere to go — ask the original carrier about official unlock/replacement first.</span>';
   else if(p==='no')v+='<br>No unlock prompt: recheck via the router web page with the other SIM inserted before paying anyone.';
@@ -173,7 +192,8 @@ function check(){
   const clean=s=>s.replace(/\s+/g,'_').slice(0,40);
   const msg=C.keyword+' '+m+' carrier:'+clean(id.carrier||'unknown')+
     (country?' country:'+clean(country):'')+(imei?' TAC:'+imei.tac:'')+
-    (sn?' SN:'+sn.masked:'')+
+    (sn?' SN:'+sn.masked:'')+(tacModel?' tac-model:'+clean(tacModel):'')+
+    (iccid?' iccid:'+iccid.prefix:'')+
     (ev.apn?' apn:'+clean(ev.apn):'')+(ev.ssid?' ssid:'+clean(ev.ssid):'')+
     (ev.fw?' fw:'+clean(ev.fw):'')+
     (ev.simworks?' sim-works:'+clean(ev.simworks):'')+
