@@ -67,6 +67,23 @@ claiming carrier from TAC alone for these routers is guessing.</p>
 <label>Carrier if you know it</label><select id="carrier"><option value="">Don't know — help me identify</option></select>
 <label>Logo / brand you can see (router, box, original SIM, or web page)</label>
 <input id="brand" placeholder="e.g. Zain, du, STC — leave empty if none">
+<p class="hint"><b>Free carrier clues — no database needed.</b> Open the router
+web page (192.168.8.1) and copy what you see. The preset APN profile, default
+Wi-Fi name and firmware version often carry the original carrier.</p>
+<label>Preset APN profile name / APN value (web page → mobile network)</label>
+<input id="apn" placeholder="e.g. Zain 5G, jawalnet, du — leave empty if none">
+<label>Default Wi-Fi name (SSID on the label)</label>
+<input id="ssid" placeholder="e.g. Zain-5G-XXXX, HUAWEI-XXXX">
+<label>Software / firmware version (web page → device info)</label>
+<input id="fw" placeholder="copy the full version string">
+<p class="hint"><b>Free SIM test (best proof):</b> insert each candidate
+carrier's SIM one by one. Never type a guessed code. If one carrier's SIM
+connects with no unlock prompt while another asks for a code, the working
+carrier is the locking carrier.</p>
+<label>Which carrier's SIM connects with NO unlock prompt?</label>
+<select id="simworks"><option value="">Not tested / none</option></select>
+<label>Which carrier's SIM asks for an unlock code?</label>
+<select id="simprompts"><option value="">Not tested / none</option></select>
 <label>Does another carrier's SIM ask for an unlock / NCK code?</label>
 <select id="prompt"><option value="yes">Yes, it asks for a code</option>
 <option value="no">No prompt / insert correct SIM</option>
@@ -85,6 +102,9 @@ $('country').addEventListener('change',()=>{
   const list=C.carriers[$('country').value]||[];
   $('carrier').innerHTML='<option value="">Don\'t know — help me identify</option>'+
     list.map(c=>'<option>'+esc(c)+'</option>').join('');
+  for(const id of ['simworks','simprompts'])
+    $(id).innerHTML='<option value="">Not tested / none</option>'+
+      list.map(c=>'<option>'+esc(c)+'</option>').join('');
 });
 function luhn(d){let t=0,a=false;for(let i=d.length-1;i>=0;i--){let n=+d[i];
   if(a){n=n*2>9?n*2-9:n*2;}t+=n;a=!a;}return t%10===0;}
@@ -98,42 +118,67 @@ function parseSn(raw){const s=(raw||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase(
   if(!s)return null;
   if(s.length<12||s.length>20)return{error:'SN is usually 16 characters (got '+s.length+'). Check the label under the router.'};
   return{masked:s.slice(0,4)+'*'.repeat(s.length-6)+s.slice(-2)};}
-function identify(country,brand,model){
+function matchCarrier(text){
+  if(!text)return null;
+  const low=text.trim().toLowerCase();
+  const words=new Set(low.split(/[^a-z0-9&]+/));
+  const all=[].concat(...Object.values(C.carriers));
+  for(const c of all){const base=c.split(' (')[0].toLowerCase();
+    if(base.length<=3){if(words.has(base))return c;}
+    else if(low.includes(base))return c;}
+  return null;}
+function identify(country,ev,model){
   const candidates=C.carriers[country]||[];
-  if(brand){const all=[].concat(...Object.values(C.carriers));
-    for(const c of all){const base=c.split(' (')[0].toLowerCase();
-      if(brand.toLowerCase()===base||base.includes(brand.toLowerCase())||
-         brand.toLowerCase().includes(base))
-        return{carrier:c,how:'from the brand you can see ('+brand+')',candidates};}}
+  if(ev.simworks&&ev.simprompts&&ev.simworks!==ev.simprompts)
+    return{carrier:ev.simworks,how:'SIM test: '+ev.simworks+
+      ' SIM connects, '+ev.simprompts+' SIM asks for a code',candidates};
+  for(const [label,text] of [['brand',ev.brand],['APN profile',ev.apn],
+      ['Wi-Fi name',ev.ssid],['firmware',ev.fw]]){
+    const c=matchCarrier(text);
+    if(c)return{carrier:c,how:'from '+label+' ('+text+')',candidates};}
   const suffix=Object.keys(C.suffixHints).find(s=>model.endsWith(s));
   return{carrier:null,candidates,suffixHint:suffix?C.suffixHints[suffix]:''};}
 function check(){
-  const m=$('model').value,country=$('country').value,brand=$('brand').value.trim(),
+  const m=$('model').value,country=$('country').value,
         known=$('carrier').value,p=$('prompt').value,a=$('attempts').value;
+  const ev={brand:$('brand').value.trim(),apn:$('apn').value.trim(),
+    ssid:$('ssid').value.trim(),fw:$('fw').value.trim(),
+    simworks:$('simworks').value,simprompts:$('simprompts').value};
   const imei=parseImei($('imei').value),sn=parseSn($('sn').value);
   $('imei').value='';$('sn').value='';  // clear full identifiers immediately
   const out=$('out');out.style.display='block';
   const err=(imei&&imei.error)||(sn&&sn.error);
   if(err){out.innerHTML='<p class="warn">'+esc(err)+'</p>';return;}
   const id=known?{carrier:known,how:'selected by you',candidates:[]}
-                :identify(country,brand,m);
+                :identify(country,ev,m);
   let v='';
   if(id.carrier)v='<b>Carrier: '+esc(id.carrier)+'</b> ('+esc(id.how)+').';
   else{v='<b>Carrier not identifiable from IMEI/SN alone</b> for this router.';
     if(id.candidates.length)v+=' In '+esc(country)+' these carriers sell locked units: <b>'+
       id.candidates.map(esc).join(', ')+'</b>.';
     if(id.suffixHint)v+=' Model hint: '+esc(id.suffixHint)+' (hint only, not proof).';
-    v+=' Check: logo on router/box, brand on the original SIM, logo on the '+
-       'router web page, country/shop where bought — then send the line below '+
-       'and I identify it privately before anything is quoted.';}
+    v+=' Free ways to find it: (1) SIM test — the carrier whose SIM '+
+       'connects with no prompt while another asks for a code is the '+
+       'locking carrier; (2) web page 192.168.8.1 — preset APN profile, '+
+       'operator logo, default Wi-Fi name, firmware version; (3) label/box/'+
+       'original SIM/invoice; (4) Huawei official warranty query with your '+
+       'SN on consumer.huawei.com confirms warranty country only. Then send '+
+       'the line below (photo of label/box/web page privately, IMEI covered) '+
+       'and I identify it free before anything is quoted.';}
   if(imei)v+='<br>IMEI valid. TAC <b>'+imei.tac+'</b> (model code), masked '+imei.masked+'.';
   if(sn)v+='<br>SN format OK, masked '+sn.masked+' (SN = unit/production, not carrier).';
   if(a==='zero')v+='<br><span class="warn">Attempts are 0: a code has nowhere to go — ask the original carrier about official unlock/replacement first.</span>';
   else if(p==='no')v+='<br>No unlock prompt: recheck via the router web page with the other SIM inserted before paying anyone.';
   else if(p==='yes')v+='<br>Prompt + attempts left: the code route can be checked for your exact unit once carrier is confirmed.';
-  const msg=C.keyword+' '+m+' carrier:'+(id.carrier||'unknown')+
-    (country?' country:'+country:'')+(imei?' TAC:'+imei.tac:'')+
-    (sn?' SN:'+sn.masked:'')+' prompt:'+p+' attempts:'+a+
+  const clean=s=>s.replace(/\s+/g,'_').slice(0,40);
+  const msg=C.keyword+' '+m+' carrier:'+clean(id.carrier||'unknown')+
+    (country?' country:'+clean(country):'')+(imei?' TAC:'+imei.tac:'')+
+    (sn?' SN:'+sn.masked:'')+
+    (ev.apn?' apn:'+clean(ev.apn):'')+(ev.ssid?' ssid:'+clean(ev.ssid):'')+
+    (ev.fw?' fw:'+clean(ev.fw):'')+
+    (ev.simworks?' sim-works:'+clean(ev.simworks):'')+
+    (ev.simprompts?' sim-prompts:'+clean(ev.simprompts):'')+
+    ' prompt:'+p+' attempts:'+a+
     ' please identify carrier + next step';
   out.innerHTML='<p>'+v+'</p><p><b>Send this exact line</b> ('+esc(C.contact)+'):</p>'+
     '<p><code>'+esc(msg)+'</code></p>'+
