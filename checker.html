@@ -1,24 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IMEI / SN carrier check — Router Unlock Help</title>
-<style>body{font-family:system-ui,sans-serif;max-width:600px;margin:24px auto;padding:0 16px;line-height:1.5}
-label{display:block;margin:14px 0 4px;font-weight:600}select,input{width:100%;padding:10px;font-size:16px;box-sizing:border-box}
-button{margin-top:18px;padding:12px 20px;font-size:16px;cursor:pointer}
+<title>Carrier check — Router Unlock Help</title>
+<style>body{font-family:system-ui,sans-serif;max-width:560px;margin:24px auto;padding:0 16px;line-height:1.5}
+label{display:block;margin:14px 0 4px;font-weight:600}select,input{width:100%;padding:11px;font-size:16px;box-sizing:border-box}
+button{margin-top:18px;padding:13px 22px;font-size:16px;cursor:pointer;width:100%}
 #out{margin-top:18px;padding:14px;border:1px solid #888;border-radius:8px;display:none}
 .warn{color:#b00;font-weight:600}.hint{color:#555;font-size:14px}
 code{word-break:break-all}</style></head><body>
 <h1>Which carrier is my router locked to?</h1>
-<p>Free IMEI / SN carrier check. Your IMEI and SN are checked
-<b>only in this browser</b> — never sent, never stored, and cleared after
-the check. Only the TAC (first 8 digits) and a masked SN go into the
-message you choose to send.</p>
-<p class="hint">Honest note: for Huawei/Brovi routers the IMEI TAC identifies
-the model and the SN identifies the unit — neither encodes the carrier.
-So this check names your carrier from what you can see (logo, original SIM,
-web page) and otherwise gives the candidates for your country. Anyone
-claiming carrier from TAC alone for these routers is guessing.</p>
-<label>Exact model (from the label)</label><select id="model"><option>H155-381</option>
+<p class="hint">Free check, 1 minute. IMEI/SN stay <b>only in this browser</b> —
+never sent or stored, cleared after. TAC/SN don't encode the carrier,
+so we use your clue below.</p>
+<label>1. Exact model (label)</label><select id="model"><option>H155-381</option>
 <option>H155-383</option>
 <option>H155-380</option>
 <option>H122-373</option>
@@ -40,11 +34,9 @@ claiming carrier from TAC alone for these routers is guessing.</p>
 <option>H165-383</option>
 <option>H151-370</option>
 <option>H155-382</option><option>Other / not listed</option></select>
-<label>IMEI — optional, 15 digits or first 8 (TAC) only</label>
-<input id="imei" inputmode="numeric" autocomplete="off" placeholder="e.g. 86xxxxxx (TAC only is enough)">
-<label>Serial number (SN) — optional, from the label</label>
-<input id="sn" autocomplete="off" placeholder="16 characters on the label">
-<label>Country where it was bought / first used</label>
+<label>2. IMEI (15 digits, or first 8) or SN — optional</label>
+<input id="idnum" autocomplete="off" placeholder="From the label — TAC only is enough">
+<label>3. Country bought / first used</label>
 <select id="country"><option value="">Not sure</option><option>Saudi Arabia</option>
 <option>UAE</option>
 <option>Kuwait</option>
@@ -64,143 +56,69 @@ claiming carrier from TAC alone for these routers is guessing.</p>
 <option>Germany</option>
 <option>Australia</option>
 <option>Other / not listed</option></select>
-<label>Carrier if you know it</label><select id="carrier"><option value="">Don't know — help me identify</option></select>
-<label>Logo / brand you can see (router, box, original SIM, or web page)</label>
-<input id="brand" placeholder="e.g. Zain, du, STC — leave empty if none">
-<p class="hint"><b>Free carrier clues — no database needed.</b> Open the router
-web page (192.168.8.1) and copy what you see. The preset APN profile, default
-Wi-Fi name and firmware version often carry the original carrier.</p>
-<label>Preset APN profile name / APN value (web page → mobile network)</label>
-<input id="apn" placeholder="e.g. Zain 5G, jawalnet, du — leave empty if none">
-<label>Default Wi-Fi name (SSID on the label)</label>
-<input id="ssid" placeholder="e.g. Zain-5G-XXXX, HUAWEI-XXXX">
-<label>Software version (192.168.8.1 → Device Information)</label>
-<input id="fw" placeholder="copy the full version string, e.g. 4.0.0.5(H5568SP1C9831)">
-<p class="hint">The software customization build is carrier-specific — this
-one field often identifies the carrier variant privately.</p>
-<label>Original SIM ICCID — optional, first 7 digits only</label>
-<input id="iccid" inputmode="numeric" autocomplete="off" placeholder="89xxxxx — first 7 digits only, never the full number">
-<p class="hint">89 + country + issuer identifies the original SIM's carrier.
-Only the first 7 digits are used; the field is cleared after the check.</p>
-<p class="hint"><b>Free SIM test (best proof):</b> insert each candidate
-carrier's SIM one by one. Never type a guessed code. If one carrier's SIM
-connects with no unlock prompt while another asks for a code, the working
-carrier is the locking carrier.</p>
-<label>Which carrier's SIM connects with NO unlock prompt?</label>
-<select id="simworks"><option value="">Not tested / none</option></select>
-<label>Which carrier's SIM asks for an unlock code?</label>
-<select id="simprompts"><option value="">Not tested / none</option></select>
-<label>Does another carrier's SIM ask for an unlock / NCK code?</label>
-<select id="prompt"><option value="yes">Yes, it asks for a code</option>
-<option value="no">No prompt / insert correct SIM</option>
-<option value="unsure">Not sure yet</option></select>
-<label>Attempts left (shown on the prompt)</label>
-<select id="attempts"><option value="many">5 or more</option><option value="few">1–4</option>
-<option value="zero">0 — no attempts left</option><option value="unknown">Not shown / unknown</option></select>
-<p class="warn">Never post IMEI publicly. Send full IMEI only privately, only when asked.</p>
+<label>4. Carrier clue — logo, box, original SIM, APN or Wi-Fi name</label>
+<input id="clue" placeholder="e.g. Zain, du, STC — leave empty if none">
+<label>5. Other carrier's SIM inserted?</label>
+<select id="status"><option value="yes-many">Asks for code — attempts 5+</option>
+<option value="yes-few">Asks for code — attempts 1–4</option>
+<option value="zero">Attempts 0 — none left</option>
+<option value="no">No code prompt</option>
+<option value="unsure">Not tested yet</option></select>
+<p class="warn">Never post IMEI publicly.</p>
 <button onclick="check()">Identify my carrier</button>
-<p class="hint">Model lookup runs locally in your browser from a built-in
-CPE TAC table (MoazEb/tac-database, MIT). TAC = model only, not carrier;
-unknown TAC falls back to the label model above.</p>
+<p class="hint">Model lookup: built-in CPE TAC table (MoazEb/tac-database, MIT) — model only, not carrier.</p>
 <div id="out"></div>
 <script>
-const C={"store": "https://serversupdep-ai.github.io/huawei-cpe-unlock-router/?utm_source=checker&utm_medium=carrier-check&utm_campaign=keyword", "contact": "Telegram @RemotePro", "keyword": "ROUTER", "warn": "Never post IMEI publicly.", "carriers": {"Saudi Arabia": ["STC", "Zain", "Mobily", "Salam"], "UAE": ["du", "e& (Etisalat)", "Virgin Mobile UAE"], "Kuwait": ["Zain", "stc", "Ooredoo"], "Qatar": ["Ooredoo", "Vodafone Qatar"], "Oman": ["Omantel", "Ooredoo", "Vodafone Oman"], "Bahrain": ["Batelco", "Zain", "stc Bahrain"], "Iraq": ["Zain", "Asiacell", "Korek"], "Jordan": ["Zain", "Orange", "Umniah"], "Egypt": ["Vodafone Egypt", "Orange Egypt", "Etisalat Egypt", "WE"], "Morocco": ["Maroc Telecom", "Orange Morocco", "Inwi"], "South Africa": ["MTN", "Vodacom", "Telkom", "Rain"], "Nigeria": ["MTN", "Airtel", "Glo"], "Kenya": ["Safaricom", "Airtel Kenya"], "Pakistan": ["Zong", "Jazz", "Telenor Pakistan"], "Philippines": ["PLDT", "Globe", "Smart"], "UK": ["Three", "EE", "Vodafone UK", "O2"], "Germany": ["Vodafone DE", "Telekom", "O2 DE"], "Australia": ["Optus", "Telstra", "Vodafone AU"], "Other / not listed": []}, "suffixHints": {"-380": "du / Gulf variants commonly use this suffix", "-381": "Zain / STC / PLDT and other variants use this suffix", "-382": "STC and other Gulf variants use this suffix", "-383": "Zain and other variants use this suffix"}, "tac": {"86012704": "Huawei H112-371", "86012901": "Huawei H670", "86049105": "ZLT S20", "86119206": "Brovi H155-380", "86182604": "Huawei H112-373", "86246904": "Huawei H112-508", "86464904": "Huawei H112-560", "86548004": "Huawei H312-371", "86590308": "Brovi H155-383", "86650704": "Huawei H312-371", "86670908": "Brovi H168-383", "86705906": "Brovi H155-580", "86733304": "Huawei H112-376", "86767104": "Huawei H112-371", "86773004": "Huawei H112-375", "86877308": "Brovi H155-383", "86984208": "Brovi H155-383"}};
+const C={"store": "https://serversupdep-ai.github.io/huawei-cpe-unlock-router/?utm_source=checker&utm_medium=carrier-check&utm_campaign=keyword", "contact": "Telegram @RemotePro", "keyword": "ROUTER", "carriers": {"Saudi Arabia": ["STC", "Zain", "Mobily", "Salam"], "UAE": ["du", "e& (Etisalat)", "Virgin Mobile UAE"], "Kuwait": ["Zain", "stc", "Ooredoo"], "Qatar": ["Ooredoo", "Vodafone Qatar"], "Oman": ["Omantel", "Ooredoo", "Vodafone Oman"], "Bahrain": ["Batelco", "Zain", "stc Bahrain"], "Iraq": ["Zain", "Asiacell", "Korek"], "Jordan": ["Zain", "Orange", "Umniah"], "Egypt": ["Vodafone Egypt", "Orange Egypt", "Etisalat Egypt", "WE"], "Morocco": ["Maroc Telecom", "Orange Morocco", "Inwi"], "South Africa": ["MTN", "Vodacom", "Telkom", "Rain"], "Nigeria": ["MTN", "Airtel", "Glo"], "Kenya": ["Safaricom", "Airtel Kenya"], "Pakistan": ["Zong", "Jazz", "Telenor Pakistan"], "Philippines": ["PLDT", "Globe", "Smart"], "UK": ["Three", "EE", "Vodafone UK", "O2"], "Germany": ["Vodafone DE", "Telekom", "O2 DE"], "Australia": ["Optus", "Telstra", "Vodafone AU"], "Other / not listed": []}, "suffixHints": {"-380": "du / Gulf variants commonly use this suffix", "-381": "Zain / STC / PLDT and other variants use this suffix", "-382": "STC and other Gulf variants use this suffix", "-383": "Zain and other variants use this suffix"}, "tac": {"86012704": "Huawei H112-371", "86012901": "Huawei H670", "86049105": "ZLT S20", "86119206": "Brovi H155-380", "86182604": "Huawei H112-373", "86246904": "Huawei H112-508", "86464904": "Huawei H112-560", "86548004": "Huawei H312-371", "86590308": "Brovi H155-383", "86650704": "Huawei H312-371", "86670908": "Brovi H168-383", "86705906": "Brovi H155-580", "86733304": "Huawei H112-376", "86767104": "Huawei H112-371", "86773004": "Huawei H112-375", "86877308": "Brovi H155-383", "86984208": "Brovi H155-383"}};
 const $=id=>document.getElementById(id);
 function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
-$('country').addEventListener('change',()=>{
-  const list=C.carriers[$('country').value]||[];
-  $('carrier').innerHTML='<option value="">Don\'t know — help me identify</option>'+
-    list.map(c=>'<option>'+esc(c)+'</option>').join('');
-  for(const id of ['simworks','simprompts'])
-    $(id).innerHTML='<option value="">Not tested / none</option>'+
-      list.map(c=>'<option>'+esc(c)+'</option>').join('');
-});
 function luhn(d){let t=0,a=false;for(let i=d.length-1;i>=0;i--){let n=+d[i];
   if(a){n=n*2>9?n*2-9:n*2;}t+=n;a=!a;}return t%10===0;}
-function parseImei(raw){const d=(raw||'').replace(/\D/g,'');
-  if(!d)return null;
-  if(d.length===8)return{tac:d,masked:d+'*******'};
-  if(d.length!==15)return{error:'IMEI must be 15 digits (got '+d.length+'), or enter only the first 8 (TAC).'};
-  if(!luhn(d))return{error:'IMEI check digit fails — one digit is mistyped. Re-read the label; do not guess.'};
-  return{tac:d.slice(0,8),masked:d.slice(0,8)+'*****'+d.slice(-2)};}
-function parseIccid(raw){const d=(raw||'').replace(/\D/g,'');
-  if(!d)return null;
-  if(d.length<7||!d.startsWith('89'))return{error:'ICCID starts with 89 — enter only the first 7 digits of the original SIM.'};
-  return{prefix:d.slice(0,7)};}
-function parseSn(raw){const s=(raw||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+function parseId(raw){const s=(raw||'').trim().toUpperCase(),d=s.replace(/\D/g,'');
   if(!s)return null;
-  if(s.length<12||s.length>20)return{error:'SN is usually 16 characters (got '+s.length+'). Check the label under the router.'};
-  return{masked:s.slice(0,4)+'*'.repeat(s.length-6)+s.slice(-2)};}
-function matchCarrier(text){
+  if(d===s.replace(/[ -]/g,'')){  // digits only -> IMEI/TAC
+    if(d.length===8)return{tac:d};
+    if(d.length!==15)return{error:'IMEI is 15 digits (or first 8 only). SN has letters — copy it exactly.'};
+    if(!luhn(d))return{error:'IMEI check digit fails — one digit mistyped. Re-read the label.'};
+    return{tac:d.slice(0,8)};}
+  const sn=s.replace(/[^A-Z0-9]/g,'');
+  if(sn.length<12||sn.length>20)return{error:'SN is usually 16 characters (got '+sn.length+'). Check the label.'};
+  return{sn:sn.slice(0,4)+'*'.repeat(sn.length-6)+sn.slice(-2)};}
+function matchCarrier(text,country){
   if(!text)return null;
-  const low=text.trim().toLowerCase();
-  const words=new Set(low.split(/[^a-z0-9&]+/));
-  const all=[].concat(...Object.values(C.carriers));
+  const low=text.trim().toLowerCase(),words=new Set(low.split(/[^a-z0-9&]+/));
+  const first=C.carriers[country]||[],all=first.concat(...Object.values(C.carriers));
   for(const c of all){const base=c.split(' (')[0].toLowerCase();
     if(base.length<=3){if(words.has(base))return c;}
     else if(low.includes(base))return c;}
   return null;}
-function identify(country,ev,model){
-  const candidates=C.carriers[country]||[];
-  if(ev.simworks&&ev.simprompts&&ev.simworks!==ev.simprompts)
-    return{carrier:ev.simworks,how:'SIM test: '+ev.simworks+
-      ' SIM connects, '+ev.simprompts+' SIM asks for a code',candidates};
-  for(const [label,text] of [['brand',ev.brand],['APN profile',ev.apn],
-      ['Wi-Fi name',ev.ssid],['firmware',ev.fw]]){
-    const c=matchCarrier(text);
-    if(c)return{carrier:c,how:'from '+label+' ('+text+')',candidates};}
-  const suffix=Object.keys(C.suffixHints).find(s=>model.endsWith(s));
-  return{carrier:null,candidates,suffixHint:suffix?C.suffixHints[suffix]:''};}
 function check(){
-  const m=$('model').value,country=$('country').value,
-        known=$('carrier').value,p=$('prompt').value,a=$('attempts').value;
-  const ev={brand:$('brand').value.trim(),apn:$('apn').value.trim(),
-    ssid:$('ssid').value.trim(),fw:$('fw').value.trim(),
-    simworks:$('simworks').value,simprompts:$('simprompts').value};
-  const imei=parseImei($('imei').value),sn=parseSn($('sn').value),
-        iccid=parseIccid($('iccid').value);
-  $('imei').value='';$('sn').value='';$('iccid').value='';  // clear full identifiers immediately
+  const m=$('model').value,country=$('country').value,clue=$('clue').value.trim(),
+        st=$('status').value,idn=parseId($('idnum').value);
+  $('idnum').value='';  // clear identifier immediately
   const out=$('out');out.style.display='block';
-  const err=(imei&&imei.error)||(sn&&sn.error)||(iccid&&iccid.error);
-  if(err){out.innerHTML='<p class="warn">'+esc(err)+'</p>';return;}
-  const id=known?{carrier:known,how:'selected by you',candidates:[]}
-                :identify(country,ev,m);
-  let v='';
-  if(id.carrier)v='<b>Carrier: '+esc(id.carrier)+'</b> ('+esc(id.how)+').';
-  else{v='<b>Carrier not identifiable from IMEI/SN alone</b> for this router.';
-    if(id.candidates.length)v+=' In '+esc(country)+' these carriers sell locked units: <b>'+
-      id.candidates.map(esc).join(', ')+'</b>.';
-    if(id.suffixHint)v+=' Model hint: '+esc(id.suffixHint)+' (hint only, not proof).';
-    v+=' Free ways to find it: (1) SIM test — the carrier whose SIM '+
-       'connects with no prompt while another asks for a code is the '+
-       'locking carrier; (2) web page 192.168.8.1 — preset APN profile, '+
-       'operator logo, default Wi-Fi name, firmware version; (3) label/box/'+
-       'original SIM/invoice; (4) Huawei official warranty query with your '+
-       'SN on consumer.huawei.com confirms warranty country only. Then send '+
-       'the line below (photo of label/box/web page privately, IMEI covered) '+
-       'and I identify it free before anything is quoted.';}
-  const tacModel=imei?(C.tac[imei.tac]||null):null;
-  if(imei)v+='<br>IMEI valid. TAC <b>'+imei.tac+'</b> (model code), masked '+imei.masked+'.';
-  if(tacModel)v+='<br>TAC lookup (local database): <b>'+esc(tacModel)+'</b> — model only, not carrier.'+
-    (tacModel.toUpperCase().includes(m.toUpperCase())?'':' <span class="warn">Differs from selected model '+esc(m)+' — trust the label and send both.</span>');
-  else if(imei)v+='<br>TAC not in local CPE table yet — label model above is used; send the line and it helps grow the table.';
-  if(iccid)v+='<br>Original SIM ICCID prefix '+iccid.prefix+' (89+country+issuer) included — identifies the SIM carrier privately.';
-  if(sn)v+='<br>SN format OK, masked '+sn.masked+' (SN = unit/production, not carrier).';
-  if(a==='zero')v+='<br><span class="warn">Attempts are 0: a code has nowhere to go — ask the original carrier about official unlock/replacement first.</span>';
-  else if(p==='no')v+='<br>No unlock prompt: recheck via the router web page with the other SIM inserted before paying anyone.';
-  else if(p==='yes')v+='<br>Prompt + attempts left: the code route can be checked for your exact unit once carrier is confirmed.';
+  if(idn&&idn.error){out.innerHTML='<p class="warn">'+esc(idn.error)+'</p>';return;}
+  const carrier=matchCarrier(clue,country),cands=C.carriers[country]||[];
+  const suffix=Object.keys(C.suffixHints).find(s=>m.endsWith(s));
+  let v=carrier?'<b>Carrier: '+esc(carrier)+'</b> (from your clue).'
+    :'<b>Carrier unknown yet.</b>'+(cands.length?' In '+esc(country)+
+      ' locked units come from: <b>'+cands.map(esc).join(', ')+'</b>.':'')+
+      (suffix?' Hint: '+esc(C.suffixHints[suffix])+'.':'')+
+      '<br>Free proof — SIM test: the carrier whose SIM connects with no '+
+      'prompt, while another asks for a code, is the locking carrier. '+
+      'Or send the line below and I identify it free.';
+  const tacModel=idn&&idn.tac?(C.tac[idn.tac]||null):null;
+  if(tacModel)v+='<br>TAC model: <b>'+esc(tacModel)+'</b>'+(tacModel.toUpperCase().includes(m.toUpperCase())?'':' <span class="warn">≠ selected '+esc(m)+' — trust the label.</span>');
+  if(st==='zero')v+='<br><span class="warn">Attempts 0: a code has nowhere to go — ask the original carrier first.</span>';
+  else if(st==='no')v+='<br>No prompt: check on the router web page (192.168.8.1) with the other SIM in, before paying anyone.';
   const clean=s=>s.replace(/\s+/g,'_').slice(0,40);
-  const msg=C.keyword+' '+m+' carrier:'+clean(id.carrier||'unknown')+
-    (country?' country:'+clean(country):'')+(imei?' TAC:'+imei.tac:'')+
-    (sn?' SN:'+sn.masked:'')+(tacModel?' tac-model:'+clean(tacModel):'')+
-    (iccid?' iccid:'+iccid.prefix:'')+
-    (ev.apn?' apn:'+clean(ev.apn):'')+(ev.ssid?' ssid:'+clean(ev.ssid):'')+
-    (ev.fw?' fw:'+clean(ev.fw):'')+
-    (ev.simworks?' sim-works:'+clean(ev.simworks):'')+
-    (ev.simprompts?' sim-prompts:'+clean(ev.simprompts):'')+
-    ' prompt:'+p+' attempts:'+a+
+  const msg=C.keyword+' '+m+' carrier:'+clean(carrier||'unknown')+
+    (country?' country:'+clean(country):'')+
+    (idn&&idn.tac?' TAC:'+idn.tac:'')+(idn&&idn.sn?' SN:'+idn.sn:'')+
+    (tacModel?' tac-model:'+clean(tacModel):'')+
+    (clue&&!carrier?' clue:'+clean(clue):'')+' status:'+st+
     ' please identify carrier + next step';
-  out.innerHTML='<p>'+v+'</p><p><b>Send this exact line</b> ('+esc(C.contact)+'):</p>'+
+  out.innerHTML='<p>'+v+'</p><p><b>Send this line</b> ('+esc(C.contact)+'):</p>'+
     '<p><code>'+esc(msg)+'</code></p>'+
     '<button onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.m)" data-m="'+esc(msg)+'">Copy line</button>'+
     (C.store?'<p><a href="'+C.store+'">Order form (carrier confirmed first)</a></p>':'');
