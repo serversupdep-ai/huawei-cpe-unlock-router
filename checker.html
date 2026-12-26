@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free 60-second check — Router Unlock Help</title>
+<style>body{font-family:system-ui,sans-serif;max-width:560px;margin:24px auto;padding:0 16px;line-height:1.5}
+label{display:block;margin:14px 0 4px;font-weight:600}select,input{width:100%;padding:10px;font-size:16px}
+button{margin-top:18px;padding:12px 20px;font-size:16px;cursor:pointer}
+#out{margin-top:18px;padding:14px;border:1px solid #888;border-radius:8px;display:none}
+.warn{color:#b00;font-weight:600}</style></head><body>
+<h1>Free 60-second SIM-lock check</h1>
+<p>Insert another carrier's SIM, open the router web page, then answer:</p>
+<label>Exact model (from the label)</label><select id="model"><option>H155-381</option>
+<option>H155-383</option>
+<option>H155-380</option>
+<option>H122-373</option>
+<option>H138-380</option>
+<option>H158-381</option>
+<option>ZLT S20</option>
+<option>H112-370</option>
+<option>H112-372</option>
+<option>H112-380</option>
+<option>H122-372</option>
+<option>H122-379</option>
+<option>H312-371</option>
+<option>H312M-371</option>
+<option>H352-381</option>
+<option>H352-382</option>
+<option>H353-381</option>
+<option>H362</option>
+<option>N5368X</option>
+<option>H165-383</option>
+<option>H151-370</option>
+<option>H155-382</option><option>Other / not listed</option></select>
+<label>Carrier + country</label><input id="carrier" placeholder="e.g. Zain, Saudi Arabia">
+<label>Does it ask for an unlock / NCK code?</label>
+<select id="prompt"><option value="yes">Yes, it asks for a code</option>
+<option value="no">No prompt / insert correct SIM</option>
+<option value="unsure">Not sure yet</option></select>
+<label>Attempts left (shown on the prompt)</label>
+<select id="attempts"><option value="many">5 or more</option><option value="few">1–4</option>
+<option value="zero">0 — no attempts left</option><option value="unknown">Not shown / unknown</option></select>
+<p class="warn">Never post IMEI publicly. This page never asks for it.</p>
+<button onclick="check()">Check my next step</button>
+<div id="out"></div>
+<script>
+const C={"store": "https://serversupdep-ai.github.io/huawei-cpe-unlock-router/?utm_source=checker&utm_medium=lead-magnet&utm_campaign=keyword", "contact": "Telegram @RemotePro", "keyword": "ROUTER", "warn": "Never post IMEI publicly.", "guarantee": "Price + delivery confirmed before payment, full refund if no code."};
+function check(){
+  const m=document.getElementById('model').value, car=document.getElementById('carrier').value.trim(),
+        p=document.getElementById('prompt').value, a=document.getElementById('attempts').value;
+  let v='';
+  if(a==='zero') v='Attempts are 0: a code has nowhere to go and nobody should sell you one. Ask the original carrier about a free/official unlock or replacement first.';
+  else if(p==='no') v='No unlock prompt means a code may have nowhere to be entered. Recheck via the router web page (not only the app) with the other SIM inserted; if still no prompt, ask the original carrier first — do not flash firmware or guess codes.';
+  else if(p==='unsure') v='Do the 60-second check first: other SIM in, router web page open, note the prompt + attempts. Never guess codes — attempts burn.';
+  else v='Good: prompt + attempts left means the code route can be checked for your exact unit. Price is confirmed privately before any payment.';
+  const msg=C.keyword+' '+m+(car?' '+car:'')+' prompt:'+p+' attempts:'+a;
+  document.getElementById('out').style.display='block';
+  document.getElementById('out').innerHTML='<p>'+v+'</p><p><b>Send this exact line</b> ('+C.contact+'):</p>'+
+    '<p><code>'+msg+'</code></p><p>'+C.guarantee+'</p>'+
+    (C.store?'<p><a href="'+C.store+'">Order form (price confirmed before payment)</a></p>':'');
+  // Optional: if LeadFlow inbound webhook is reachable from where this page
+  // is hosted, uncomment and set the URL. Nothing is sent by default.
+  // fetch('https://YOUR-LEADFLOW-HOST/api/webhook/lead',{method:'POST',
+  //   headers:{'Content-Type':'application/json'},
+  //   body:JSON.stringify({product:'unlock',channel:'checker',
+  //     handle:'',url:location.href,text:msg})}).catch(()=>{});
+}
+</script></body></html>
